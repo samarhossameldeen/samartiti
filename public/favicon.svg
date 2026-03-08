@@ -1,0 +1,35 @@
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3e19e"/>
+      <stop offset="50%" stop-color="#d98728"/>
+      <stop offset="100%" stop-color="#b85a27"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3790a0"/>
+      <stop offset="100%" stop-color="#1f6394"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="16" cy="16" r="15" fill="#1a1a2e"/>
+  
+  <!-- Ankh symbol - simplified -->
+  <!-- Vertical bar -->
+  <rect x="14" y="4" width="4" height="16" rx="1" fill="url(#goldGrad)"/>
+  
+  <!-- Horizontal bar -->
+  <rect x="8" y="12" width="16" height="4" rx="1" fill="url(#goldGrad)"/>
+  
+  <!-- Top loop of ankh -->
+  <ellipse cx="16" cy="8" rx="5" ry="6" fill="none" stroke="url(#tealGrad)" stroke-width="2.5"/>
+  
+  <!-- Inner teal circle -->
+  <circle cx="16" cy="9" r="2.5" fill="url(#tealGrad)"/>
+  
+  <!-- Decorative dots at ends -->
+  <circle cx="16" cy="3" r="1.5" fill="#f3e19e"/>
+  <circle cx="16" cy="21" r="1.5" fill="#f3e19e"/>
+  <circle cx="7" cy="14" r="1" fill="#f3e19e"/>
+  <circle cx="25" cy="14" r="1" fill="#f3e19e"/>
+</svg>
