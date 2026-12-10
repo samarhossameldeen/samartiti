@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(process.env.NEXTAUTH_URL ?? 'http://localhost:3000'),
     title: {
-      default: `${settings.brandName} | Egyptian artifacts and treasures`,
+      default: `${settings.brandName} | Egyptian pieces`,
       template: `%s | ${settings.brandName}`,
     },
     description: `${settings.brandName}: Egyptian statues, papyrus, jewellery and textiles, shipped from Cairo.`,

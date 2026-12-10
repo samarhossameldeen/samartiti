@@ -136,19 +136,6 @@ export default async function HomePage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="font-display text-sand">The first collection</h2>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {['Something gold', 'Something carved', 'Something to wear close'].map((line) => (
-            <div key={line} className="card px-6 py-10">
-              <span className="block h-1.5 w-1.5 rounded-full bg-gold" />
-              <p className="mt-4 font-display text-xl text-sand">{line}</p>
-              <p className="label-sm mt-2 text-muted">Coming soon</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section className="border-y border-ink-line bg-ink-soft/60">
         <div className="mx-auto max-w-6xl px-4 py-14">
           <p className="eyebrow mb-6 text-gold">Browse by category</p>

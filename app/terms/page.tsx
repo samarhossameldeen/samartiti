@@ -16,7 +16,7 @@ export default async function TermsPage() {
         <section>
           <h2 className="font-display text-gold">Who we are</h2>
           <p className="mt-2">
-            {settings.brandName} is an online shop based in {site.city}, {site.country}, selling Egyptian artifacts,
+            {settings.brandName} is an online shop based in {site.city}, {site.country}, selling Egyptian pieces,
             statues, jewellery and souvenirs. You can reach us through the{' '}
             <Link href="/contact" className="text-sand underline">contact page</Link>.
           </p>
