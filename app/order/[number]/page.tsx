@@ -43,7 +43,7 @@ export default async function OrderPage({ params }: { params: Promise<{ number: 
           </thead>
           <tbody>
             {order.items.map((item) => (
-              <tr key={item.id} className="border-t border-gold/10">
+              <tr key={item.id} className="border-t border-ink-line">
                 <td className="px-4 py-3 text-sand">{item.name}</td>
                 <td className="px-4 py-3 text-muted">{item.quantity}</td>
                 <td className="px-4 py-3 text-right text-gold">{formatEGP(item.priceEGP * item.quantity)}</td>
@@ -51,7 +51,7 @@ export default async function OrderPage({ params }: { params: Promise<{ number: 
             ))}
           </tbody>
           <tfoot>
-            <tr className="border-t border-gold/20">
+            <tr className="border-t border-ink-line">
               <td className="px-4 py-3 text-muted" colSpan={2}>Total</td>
               <td className="px-4 py-3 text-right text-gold">{formatEGP(order.totalEGP)}</td>
             </tr>

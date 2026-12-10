@@ -12,7 +12,7 @@ export default function CurrencySwitch() {
       <select
         value={currency}
         onChange={(event) => setCurrency(event.target.value as CurrencyCode)}
-        className="rounded-full border border-gold/30 bg-ink px-3 py-1.5 text-xs text-sand outline-none focus:border-gold"
+        className="rounded-full border border-ink-line bg-ink px-3 py-1.5 text-xs text-sand outline-none focus:border-gold"
       >
         {CURRENCIES.map((code) => (
           <option key={code} value={code}>

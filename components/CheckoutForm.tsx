@@ -79,7 +79,7 @@ export default function CheckoutForm({ error }: { error?: string }) {
           </div>
         </div>
 
-        <div className="rounded-xl border border-gold/25 bg-ink-soft p-4 text-sm text-muted">
+        <div className="rounded-xl border border-ink-line bg-ink-soft p-4 text-sm text-muted">
           <p className="font-medium text-sand">Payment</p>
           <p className="mt-1">
             Card payment is not switched on yet. Your order is recorded now and we will send you a payment
@@ -107,7 +107,7 @@ export default function CheckoutForm({ error }: { error?: string }) {
             </li>
           ))}
         </ul>
-        <div className="mt-4 flex items-center justify-between border-t border-gold/15 pt-4 text-sm">
+        <div className="mt-4 flex items-center justify-between border-t border-ink-line pt-4 text-sm">
           <span className="text-muted">Subtotal</span>
           <span className="text-gold">{formatMoney(subtotal, currency, rates)}</span>
         </div>

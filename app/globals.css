@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette taken from her own product mock-ups: deep maroon ground, gold lettering. */
-  --color-ink: #2e0608;
-  --color-ink-soft: #3a0c0f;
-  --color-ink-line: #4a1418;
-  --color-gold: #e1ab61;
-  --color-gold-soft: #fedd81;
-  --color-gold-deep: #b8873f;
-  --color-maroon: #330007;
-  --color-maroon-deep: #24060a;
-  --color-sand: #f7efe2;
-  --color-muted: #b9a99b;
+  /* Oxblood, two steps darker: the ground is almost black, gold is the only light,
+     and every rule is a darker tone so no edge reads as lighter than the page. */
+  --color-ink: #0a0102;
+  --color-ink-soft: #130304;
+  --color-ink-line: #1c0506;
+  --color-gold: #c98f4b;
+  --color-gold-soft: #e1ab61;
+  --color-gold-deep: #a9752f;
+  --color-maroon: #240607;
+  --color-maroon-deep: #100203;
+  --color-sand: #f0e7d8;
+  --color-muted: #a29283;
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -29,6 +30,11 @@ body {
 }
 
 body {
+  background-image: linear-gradient(180deg, #080001 0%, #1f0405 45%, #0b0102 100%);
+  background-attachment: fixed;
+}
+
+body {
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -43,20 +49,20 @@ h3,
 
 .pattern-grid {
   background-image:
-    linear-gradient(to right, rgba(227, 173, 74, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(227, 173, 74, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(201, 143, 75, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 143, 75, 0.05) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 .pattern-glow {
   background:
-    radial-gradient(60rem 40rem at 15% -10%, rgba(227, 173, 74, 0.14), transparent 60%),
-    radial-gradient(50rem 35rem at 95% 5%, rgba(104, 40, 32, 0.45), transparent 65%);
+    radial-gradient(60rem 40rem at 15% -10%, rgba(201, 143, 75, 0.1), transparent 60%),
+    radial-gradient(50rem 35rem at 95% 5%, rgba(58, 10, 12, 0.5), transparent 65%);
 }
 
 .card {
-  background-color: rgba(29, 23, 20, 0.92);
-  border: 1px solid rgba(227, 173, 74, 0.16);
+  background-color: rgba(19, 3, 4, 0.92);
+  border: 1px solid var(--color-ink-line);
   border-radius: 1rem;
 }
 
@@ -87,7 +93,7 @@ h3,
   font-weight: 600;
   border-radius: 999px;
   padding: 0.75rem 1.5rem;
-  border: 1px solid rgba(227, 173, 74, 0.35);
+  border: 1px solid var(--color-ink-line);
   transition: background-color 150ms ease;
 }
 
@@ -102,21 +108,21 @@ h3,
   gap: 0.5rem;
   border-radius: 999px;
   padding: 0.7rem 1.4rem;
-  border: 1px solid rgba(227, 173, 74, 0.35);
+  border: 1px solid rgba(201, 143, 75, 0.38);
   color: var(--color-sand);
   transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .btn-ghost:hover {
   border-color: var(--color-gold);
-  background-color: rgba(227, 173, 74, 0.08);
+  background-color: rgba(201, 143, 75, 0.08);
 }
 
 .field {
   width: 100%;
   border-radius: 0.75rem;
-  border: 1px solid rgba(227, 173, 74, 0.22);
-  background-color: rgba(20, 16, 14, 0.6);
+  border: 1px solid var(--color-ink-line);
+  background-color: rgba(10, 1, 2, 0.6);
   padding: 0.7rem 0.9rem;
   color: var(--color-sand);
   outline: none;

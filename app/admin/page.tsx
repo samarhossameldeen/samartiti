@@ -55,7 +55,7 @@ export default async function AdminPage({
             key={item}
             href={`/admin?tab=${item}`}
             className={`rounded-full border px-4 py-2 text-sm capitalize ${
-              tab === item ? 'border-gold bg-gold/10 text-gold' : 'border-gold/25 text-sand/80 hover:border-gold'
+              tab === item ? 'border-gold bg-gold/10 text-gold' : 'border-ink-line text-sand/80 hover:border-gold'
             }`}
           >
             {item}

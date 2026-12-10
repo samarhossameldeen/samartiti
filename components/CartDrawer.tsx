@@ -16,8 +16,8 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <button type="button" aria-label="Close cart" className="flex-1 bg-black/60" onClick={onClose} />
-      <aside className="flex h-full w-full max-w-md flex-col border-l border-gold/20 bg-ink-soft">
-        <div className="flex items-center justify-between border-b border-gold/15 px-5 py-4">
+      <aside className="flex h-full w-full max-w-md flex-col border-l border-ink-line bg-ink-soft">
+        <div className="flex items-center justify-between border-b border-ink-line px-5 py-4">
           <h2 className="font-display text-lg text-gold">Your bag ({count})</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="text-muted hover:text-sand">
             <X className="h-5 w-5" />
@@ -45,7 +45,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
                       <button
                         type="button"
                         onClick={() => setQuantity(line.id, line.quantity - 1)}
-                        className="rounded border border-gold/30 p-1 text-sand"
+                        className="rounded border border-ink-line p-1 text-sand"
                         aria-label={`Decrease ${line.name}`}
                       >
                         <Minus className="h-3 w-3" />
@@ -54,7 +54,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
                       <button
                         type="button"
                         onClick={() => setQuantity(line.id, line.quantity + 1)}
-                        className="rounded border border-gold/30 p-1 text-sand"
+                        className="rounded border border-ink-line p-1 text-sand"
                         aria-label={`Increase ${line.name}`}
                       >
                         <Plus className="h-3 w-3" />
@@ -74,7 +74,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
           )}
         </div>
 
-        <div className="border-t border-gold/15 px-5 py-4">
+        <div className="border-t border-ink-line px-5 py-4">
           <div className="mb-3 flex items-center justify-between text-sm">
             <span className="text-muted">Subtotal</span>
             <span className="text-gold">{formatMoney(subtotal, currency, rates)}</span>

@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { Package, ShieldCheck } from 'lucide-react';
 import AddToCart from '@/components/AddToCart';
 import { formatEGP } from '@/lib/money';
+import { copy } from '@/lib/copy';
 import Price from '@/components/Price';
 import { productBySlug, productsByCategory } from '@/lib/products';
 import { categorySlug } from '@/lib/categories';
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await productBySlug(slug);
   if (!product) return { title: 'Piece not found' };
-  return { title: product.name, description: product.description };
+  return { title: product.name, description: copy.taglines[product.slug] ?? copy.product.taglineFallback };
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -32,7 +33,7 @@ export default async function ProductPage({ params }: Props) {
       </Link>
 
       <div className="mt-6 grid gap-10 md:grid-cols-2">
-        <div className="relative aspect-square overflow-hidden rounded-2xl border border-gold/20">
+        <div className="relative aspect-square overflow-hidden rounded-2xl border border-ink-line">
           <ProductPhoto
             src={product.imageUrl}
             alt={product.name}
@@ -47,7 +48,7 @@ export default async function ProductPage({ params }: Props) {
           <p className="text-xs uppercase tracking-[0.3em] text-gold">{product.category}</p>
           <h1 className="mt-3 font-display text-3xl text-sand">{product.name}</h1>
           <p className="mt-4 text-2xl text-gold"><Price egp={product.priceEGP} /></p>
-          <p className="mt-5 leading-relaxed text-muted">{product.description}</p>
+          <p className="mt-5 leading-relaxed text-muted">{copy.taglines[product.slug] ?? copy.product.taglineFallback}</p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <AddToCart
@@ -68,10 +69,7 @@ export default async function ProductPage({ params }: Props) {
 
           <ul className="mt-8 space-y-3 text-sm text-muted">
             <li className="flex items-center gap-2">
-              <Package className="h-4 w-4 text-gold" /> Packed and shipped from Cairo
-            </li>
-            <li className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-gold" /> Condition checked before dispatch
+              <Package className="h-4 w-4 text-gold" /> Ships from Cairo
             </li>
           </ul>
         </div>
@@ -82,7 +80,7 @@ export default async function ProductPage({ params }: Props) {
           <h2 className="mb-5 font-display text-xl text-sand">More from {product.category}</h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
-              <Link key={item.id} href={`/product/${item.slug}`} className="card flex gap-4 p-3 hover:border-gold/50">
+              <Link key={item.id} href={`/product/${item.slug}`} className="card flex gap-4 p-3 hover:border-gold/60">
                 <ProductPhoto
                   src={item.imageUrl}
                   alt={item.name}

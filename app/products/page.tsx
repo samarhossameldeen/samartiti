@@ -23,7 +23,7 @@ export default async function ProductsPage() {
           <Link
             key={category.name}
             href={`/products/${categorySlug(category.name)}`}
-            className="rounded-full border border-gold/25 px-4 py-2 text-sm text-sand/80 hover:border-gold hover:text-gold"
+            className="rounded-full border border-ink-line px-4 py-2 text-sm text-sand/80 hover:border-gold hover:text-gold"
           >
             {category.name}
           </Link>

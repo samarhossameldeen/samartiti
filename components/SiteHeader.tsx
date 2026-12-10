@@ -19,7 +19,7 @@ export default function SiteHeader({ user }: Props) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-gold/15 bg-ink/90 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-ink-line bg-ink/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
           <Link href="/" className="flex items-center gap-3">
             <Image src="/logo.svg" alt="SAMARTITI" width={40} height={40} className="h-10 w-10 rounded-full" />
@@ -51,14 +51,14 @@ export default function SiteHeader({ user }: Props) {
             {user ? (
               <Link
                 href={user.role === 'ADMIN' ? '/admin' : '/account'}
-                className="hidden rounded-full border border-gold/30 px-4 py-2 text-sm text-sand hover:border-gold sm:inline-flex"
+                className="hidden rounded-full border border-ink-line px-4 py-2 text-sm text-sand hover:border-gold sm:inline-flex"
               >
                 {user.role === 'ADMIN' ? 'Admin' : (user.name ?? 'Account')}
               </Link>
             ) : (
               <Link
                 href="/signin"
-                className="hidden rounded-full border border-gold/30 px-4 py-2 text-sm text-sand hover:border-gold sm:inline-flex"
+                className="hidden rounded-full border border-ink-line px-4 py-2 text-sm text-sand hover:border-gold sm:inline-flex"
               >
                 Sign in
               </Link>
@@ -73,7 +73,7 @@ export default function SiteHeader({ user }: Props) {
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="relative rounded-full border border-gold/30 p-2 text-sand hover:border-gold"
+              className="relative rounded-full border border-ink-line p-2 text-sand hover:border-gold"
               aria-label="Open cart"
             >
               <ShoppingBag className="h-5 w-5" />
@@ -87,7 +87,7 @@ export default function SiteHeader({ user }: Props) {
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
-              className="rounded-full border border-gold/30 p-2 text-sand lg:hidden"
+              className="rounded-full border border-ink-line p-2 text-sand lg:hidden"
               aria-label="Menu"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -96,7 +96,7 @@ export default function SiteHeader({ user }: Props) {
         </div>
 
         {menuOpen ? (
-          <div className="border-t border-gold/15 bg-ink px-4 py-3 lg:hidden">
+          <div className="border-t border-ink-line bg-ink px-4 py-3 lg:hidden">
             <div className="flex flex-col gap-1">
               <Link href="/products" className="py-2 text-sand/90" onClick={() => setMenuOpen(false)}>
                 All pieces
