@@ -130,6 +130,16 @@ h3 {
   transition: filter 150ms ease;
 }
 
+@media (max-width: 639px) {
+  .btn-gold.w-full {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    gap: 0.35rem;
+  }
+}
+
 .btn-gold:hover {
   filter: brightness(1.06);
 }

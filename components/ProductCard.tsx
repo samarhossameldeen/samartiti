@@ -19,12 +19,12 @@ export default function ProductCard({ product }: { product: Product }) {
           />
         </div>
       </Link>
-      <div className="flex flex-1 flex-col gap-2 p-4">
+      <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
         <p className="label-sm text-muted">{product.category}</p>
         <Link href={`/product/${product.slug}`} className="block font-display text-base text-sand hover:text-gold">
           {product.name}
         </Link>
-        <p className="text-sm text-muted">{product.description || copy.product.taglineFallback}</p>
+        <p className="text-xs text-muted sm:text-sm">{product.description || copy.product.taglineFallback}</p>
         <div className="mt-auto pt-3">
           <Price egp={product.priceEGP} className="text-sm text-gold" />
           <AddToCart

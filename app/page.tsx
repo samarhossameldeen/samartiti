@@ -111,7 +111,7 @@ export default async function HomePage({
               All pieces
             </Link>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {featured.map((product) => (
               <Link key={product.id} href={`/product/${product.slug}`} className="card group overflow-hidden">
                 <div className="relative aspect-[4/5] overflow-hidden bg-ink">
@@ -124,10 +124,10 @@ export default async function HomePage({
                     className="object-cover"
                   />
                 </div>
-                <div className="p-4">
+                <div className="p-3 sm:p-4">
                   <p className="label-sm text-muted">{product.category}</p>
-                  <p className="mt-1 font-display text-lg text-sand group-hover:text-gold">{product.name}</p>
-                  <p className="mt-1 text-sm text-muted">{product.description}</p>
+                  <p className="mt-1 font-display text-base text-sand group-hover:text-gold sm:text-lg">{product.name}</p>
+                  <p className="mt-1 text-xs text-muted sm:text-sm">{product.description}</p>
                   <p className="mt-2 text-sm text-gold">Price at opening</p>
                 </div>
               </Link>
@@ -139,7 +139,7 @@ export default async function HomePage({
       <section className="border-y border-ink-line bg-ink-soft/60">
         <div className="mx-auto max-w-6xl px-4 py-14">
           <p className="eyebrow mb-6 text-gold">Browse by category</p>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {categories.map((category) => (
               <Link
                 key={category.slug}

@@ -29,7 +29,7 @@ export default async function ProductsPage() {
             <h2 className="font-display text-2xl text-sand">{section.name}</h2>
             <span className="label-sm text-muted">{section.items.length} pieces</span>
           </div>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {section.items.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
