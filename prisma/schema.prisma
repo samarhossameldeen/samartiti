@@ -3,8 +3,7 @@ generator client {
 }
 
 datasource db {
-  // Dev uses a local SQLite file. For deploy, switch provider to "postgresql"
-  // and point DATABASE_URL at Postgres (Neon/Supabase). Nothing else changes.
+  // Switched automatically: SQLite on your computer, Postgres in the cloud.
   provider = "sqlite"
   url      = env("DATABASE_URL")
 }
@@ -100,4 +99,15 @@ model PasswordResetToken {
   expiresAt DateTime
   usedAt    DateTime?
   createdAt DateTime  @default(now())
+}
+
+/// Photos the owner uploads from the dashboard. Kept in the database so the
+/// shop works on hosting where the filesystem is read-only and temporary.
+model Upload {
+  id        String   @id
+  ext       String
+  mimeType  String
+  byteSize  Int
+  bytes     Bytes
+  createdAt DateTime @default(now())
 }

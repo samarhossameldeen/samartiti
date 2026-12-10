@@ -1,10 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
-import path from 'node:path';
+import { prisma } from './db';
 
-// Outside public/ on purpose: files added after the build are not picked up by the
-// static file map, so they are served by app/uploads/[...file]/route.ts instead.
-export const UPLOAD_DIR = path.join(process.cwd(), 'uploads');
 const MAX_BYTES = 6 * 1024 * 1024;
 const ALLOWED = new Map([
   ['image/jpeg', '.jpg'],
@@ -15,6 +11,10 @@ const ALLOWED = new Map([
 
 export type UploadResult = { ok: true; url: string } | { ok: false; error: string };
 
+/**
+ * Photos live in the database, not on disk: the hosting this site runs on gives
+ * each request a read-only filesystem, so a file written now is gone later.
+ */
 export async function saveUpload(file: File | null): Promise<UploadResult> {
   if (!file || typeof file === 'string' || file.size === 0) {
     return { ok: false, error: 'No file received.' };
@@ -27,9 +27,10 @@ export async function saveUpload(file: File | null): Promise<UploadResult> {
     return { ok: false, error: 'Only JPG, PNG, WEBP or AVIF images are allowed.' };
   }
 
-  await mkdir(UPLOAD_DIR, { recursive: true });
-  const name = `${randomUUID()}${ext}`;
+  const id = randomUUID().replace(/-/g, '');
   const bytes = Buffer.from(await file.arrayBuffer());
-  await writeFile(path.join(UPLOAD_DIR, name), bytes);
-  return { ok: true, url: `/uploads/${name}` };
+  await prisma.upload.create({
+    data: { id, ext, mimeType: file.type, byteSize: bytes.length, bytes },
+  });
+  return { ok: true, url: `/uploads/${id}${ext}` };
 }

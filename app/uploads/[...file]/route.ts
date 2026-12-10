@@ -1,38 +1,20 @@
-import { createReadStream } from 'node:fs';
-import { stat } from 'node:fs/promises';
-import path from 'node:path';
-import type { ReadableOptions } from 'node:stream';
-import { UPLOAD_DIR } from '@/lib/uploads';
+import { prisma } from '@/lib/db';
 
-const TYPES: Record<string, string> = {
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.png': 'image/png',
-  '.webp': 'image/webp',
-  '.avif': 'image/avif',
-};
-
-function stream(file: string, options?: ReadableOptions) {
-  return createReadStream(file, options);
-}
+export const dynamic = 'force-dynamic';
 
 export async function GET(_request: Request, { params }: { params: Promise<{ file: string[] }> }) {
   const { file } = await params;
-  const name = path.basename(file.join('/'));
-  if (!name || name.startsWith('.')) return new Response('Not found', { status: 404 });
+  const name = (file.join('/').split('/').pop() ?? '').trim();
+  const id = name.replace(/\.[a-z0-9]+$/i, '');
+  if (!id || id.startsWith('.')) return new Response('Not found', { status: 404 });
 
-  const full = path.join(UPLOAD_DIR, name);
-  if (!full.startsWith(UPLOAD_DIR)) return new Response('Not found', { status: 404 });
+  const row = await prisma.upload.findUnique({ where: { id } }).catch(() => null);
+  if (!row) return new Response('Not found', { status: 404 });
 
-  const info = await stat(full).catch(() => null);
-  if (!info || !info.isFile()) return new Response('Not found', { status: 404 });
-
-  const type = TYPES[path.extname(name).toLowerCase()] ?? 'application/octet-stream';
-  const body = stream(full) as unknown as ReadableStream;
-  return new Response(body, {
+  return new Response(new Uint8Array(row.bytes), {
     headers: {
-      'Content-Type': type,
-      'Content-Length': String(info.size),
+      'Content-Type': row.mimeType,
+      'Content-Length': String(row.byteSize),
       'Cache-Control': 'public, max-age=31536000, immutable',
     },
   });

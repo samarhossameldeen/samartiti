@@ -7,10 +7,12 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "next lint",
-    "setup": "prisma db push && tsx prisma/seed.ts",
+    "setup": "node scripts/setup-env.mjs && node scripts/db-provider.mjs && prisma db push && tsx prisma/seed.ts",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "predev": "node scripts/db-provider.mjs",
+    "prebuild": "node scripts/db-provider.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.6.1",
