@@ -91,6 +91,26 @@ export default async function SiteFooter() {
               </a>
             </li>
             <li>
+              <a
+                href="https://x.com/samartitieg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-sand"
+              >
+                X @samartitieg
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.tiktok.com/@samartitieg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-sand"
+              >
+                TikTok @samartitieg
+              </a>
+            </li>
+            <li>
               <Link href="/contact" className="hover:text-sand">Contact form</Link>
             </li>
           </ul>
