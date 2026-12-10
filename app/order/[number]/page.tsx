@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/db';
 import { formatDate, formatEGP } from '@/lib/money';
+import ClearCartOnMount from '@/components/ClearCartOnMount';
 
 export const metadata: Metadata = { title: 'Order' };
 
@@ -13,6 +14,7 @@ export default async function OrderPage({ params }: { params: Promise<{ number: 
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-14">
+      <ClearCartOnMount />
       <p className="text-xs uppercase tracking-[0.3em] text-gold">Order received</p>
       <h1 className="mt-3 font-display text-3xl text-sand">Thank you, {order.customerName.split(' ')[0]}</h1>
       <p className="mt-2 text-sm text-muted">
