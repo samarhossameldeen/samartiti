@@ -4,6 +4,7 @@ import './globals.css';
 import { CartProvider } from '@/lib/cart';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import ChromeGate from '@/components/ChromeGate';
 import { currentUser } from '@/lib/session';
 import { CurrencyProvider } from '@/lib/currency-context';
 import { getRates } from '@/lib/currency';
@@ -37,9 +38,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className={`${geistSans.variable} ${geistMono.variable} ${cinzel.variable} antialiased`}>
         <CurrencyProvider rates={rateTable.rates} updatedAt={rateTable.updatedAt}>
           <CartProvider>
-            <SiteHeader user={user ? { name: user.name ?? null, role: user.role } : null} />
+            <ChromeGate>
+              <SiteHeader user={user ? { name: user.name ?? null, role: user.role } : null} />
+            </ChromeGate>
             <main className="min-h-[70vh]">{children}</main>
-            <SiteFooter />
+            <ChromeGate>
+              <SiteFooter />
+            </ChromeGate>
           </CartProvider>
         </CurrencyProvider>
       </body>
