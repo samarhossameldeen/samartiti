@@ -40,12 +40,13 @@ export default async function HomePage() {
 
           <div className="card relative flex aspect-4/5 w-full flex-col items-center justify-center gap-6 p-8 text-center">
             <Image
-              src="/logo.svg"
+              src="/logo-arch-480.png"
               alt="SAMARTITI"
-              width={220}
-              height={220}
+              width={240}
+              height={240}
               priority
-              className="h-44 w-44 rounded-full"
+              unoptimized
+              className="h-52 w-52"
             />
             <div>
               <p className="font-display text-2xl tracking-[0.28em] text-gold">SAMARTITI</p>

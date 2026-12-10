@@ -12,7 +12,7 @@ export default function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">
-            <Image src="/logo.svg" alt="SAMARTITI" width={36} height={36} className="h-9 w-9 rounded-full" />
+            <Image src="/logo-arch-96.png" alt="SAMARTITI" width={40} height={40} unoptimized className="h-10 w-10" />
             <span className="font-display tracking-[0.22em] text-gold">SAMARTITI</span>
           </div>
           <p className="mt-3 text-sm text-muted">{copy.footer.tagline}</p>

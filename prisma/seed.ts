@@ -35,7 +35,7 @@ const products = [
     "description": "Premium handcrafted pharaoh statue. 14 inches tall with golden details",
     "imageUrl": "",
     "featured": false,
-    "active": true
+    "active": false
   },
   {
     "slug": "horus-statue",
@@ -75,7 +75,7 @@ const products = [
     "description": "The legendary queen. 9 inches marble finish with intricate crown and jewelry details",
     "imageUrl": "",
     "featured": true,
-    "active": true
+    "active": false
   },
   {
     "slug": "ankh-necklace",
@@ -85,7 +85,7 @@ const products = [
     "description": "The key of life - Gold-plated brass with chain. Symbol of eternal life and rebirth",
     "imageUrl": "",
     "featured": true,
-    "active": true
+    "active": false
   },
   {
     "slug": "scarab-beetle-amulet",
@@ -105,7 +105,7 @@ const products = [
     "description": "Your name in Egyptian hieroglyphics. Stone or papyrus options. Unique personalized gift",
     "imageUrl": "",
     "featured": true,
-    "active": true
+    "active": false
   },
   {
     "slug": "eye-of-horus-pendant",
@@ -125,7 +125,7 @@ const products = [
     "description": "Premium scarab carved from lapis lazuli stone. Authentic Egyptian design",
     "imageUrl": "",
     "featured": false,
-    "active": true
+    "active": false
   },
   {
     "slug": "anubis-statue",
@@ -145,7 +145,7 @@ const products = [
     "description": "Decorative brass ankh for home display. 8 inches tall with golden finish",
     "imageUrl": "",
     "featured": false,
-    "active": true
+    "active": false
   },
   {
     "slug": "copper-scarab-sculpture",
@@ -155,7 +155,7 @@ const products = [
     "description": "Handcrafted copper scarab beetle. Polished finish, 6 inches",
     "imageUrl": "",
     "featured": false,
-    "active": true
+    "active": false
   },
   {
     "slug": "gold-plated-cartouche",
@@ -165,7 +165,7 @@ const products = [
     "description": "Premium gold-plated cartouche with your hieroglyphic name. Desk showpiece",
     "imageUrl": "",
     "featured": true,
-    "active": true
+    "active": false
   },
   {
     "slug": "egyptian-cotton-t-shirt",
@@ -195,7 +195,7 @@ const products = [
     "description": "16 inches - Gold-plated finish with crown details. A luxury piece perfect for any display.",
     "imageUrl": "",
     "featured": true,
-    "active": true
+    "active": false
   },
   {
     "slug": "deluxe-nefertiti-full-figure",
@@ -205,7 +205,7 @@ const products = [
     "description": "20 inches - Complete statue with ornate details throughout. Stunning for any home décor or museum.",
     "imageUrl": "",
     "featured": true,
-    "active": true
+    "active": false
   },
   {
     "slug": "pharaoh-gold-robe",
