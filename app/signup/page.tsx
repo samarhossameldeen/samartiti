@@ -23,7 +23,7 @@ export default async function SignUpPage({
       <h1 className="font-display text-3xl text-sand">Create account</h1>
       <p className="mt-2 text-sm text-muted">Keep your orders in one place.</p>
       {message ? (
-        <p className="mt-4 rounded-xl border border-maroon bg-maroon/30 px-4 py-3 text-sm text-sand">{message}</p>
+        <p className="mt-4 alert-error px-4 py-3 text-sm">{message}</p>
       ) : null}
       <form action={createAccount} className="card mt-6 space-y-4 p-6">
         <div>

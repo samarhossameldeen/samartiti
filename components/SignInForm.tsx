@@ -32,7 +32,7 @@ export default function SignInForm({ next }: { next: string }) {
       }}
     >
       {error ? (
-        <p className="rounded-xl border border-maroon bg-maroon/30 px-4 py-3 text-sm text-sand">{error}</p>
+        <p className="alert-error px-4 py-3 text-sm">{error}</p>
       ) : null}
       <div>
         <label className="label" htmlFor="email">Email</label>

@@ -65,12 +65,12 @@ export default async function AdminPage({
       </nav>
 
       {params.error ? (
-        <p className="mt-4 rounded-xl border border-maroon bg-maroon/30 px-4 py-3 text-sm text-sand">
+        <p className="mt-4 alert-error px-4 py-3 text-sm">
           Could not save: {decodeURIComponent(params.error)}
         </p>
       ) : null}
       {params.saved || params.uploaded || params.deleted ? (
-        <p className="mt-4 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-gold">Saved.</p>
+        <p className="mt-4 alert-ok px-4 py-3 text-sm">Saved.</p>
       ) : null}
 
       {tab === 'products' ? (

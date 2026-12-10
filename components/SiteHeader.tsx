@@ -26,24 +26,6 @@ export default function SiteHeader({ user }: Props) {
             <span className="hidden font-display text-lg tracking-[0.22em] text-gold sm:inline">SAMARTITI</span>
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex">
-            <Link href="/products" className="rounded-full px-3 py-2 text-sm text-sand/80 hover:text-gold">
-              All pieces
-            </Link>
-            {CATEGORY_ORDER.map((category) => (
-              <Link
-                key={category}
-                href={`/products/${categorySlug(category)}`}
-                className="rounded-full px-3 py-2 text-sm text-sand/80 hover:text-gold"
-              >
-                {category}
-              </Link>
-            ))}
-            <Link href="/contact" className="rounded-full px-3 py-2 text-sm text-sand/80 hover:text-gold">
-              Contact
-            </Link>
-          </nav>
-
           <div className="flex items-center gap-2">
             <div className="hidden sm:block">
               <CurrencySwitch />
@@ -51,14 +33,14 @@ export default function SiteHeader({ user }: Props) {
             {user ? (
               <Link
                 href={user.role === 'ADMIN' ? '/admin' : '/account'}
-                className="hidden rounded-full border border-ink-line px-4 py-2 text-sm text-sand hover:border-gold sm:inline-flex"
+                className="hidden rounded-full border border-gold/25 px-4 py-2 text-sm text-sand hover:border-gold sm:inline-flex"
               >
                 {user.role === 'ADMIN' ? 'Admin' : (user.name ?? 'Account')}
               </Link>
             ) : (
               <Link
                 href="/signin"
-                className="hidden rounded-full border border-ink-line px-4 py-2 text-sm text-sand hover:border-gold sm:inline-flex"
+                className="hidden rounded-full border border-gold/25 px-4 py-2 text-sm text-sand hover:border-gold sm:inline-flex"
               >
                 Sign in
               </Link>
@@ -73,7 +55,7 @@ export default function SiteHeader({ user }: Props) {
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="relative rounded-full border border-ink-line p-2 text-sand hover:border-gold"
+              className="relative rounded-full border border-gold/25 p-2 text-sand hover:border-gold"
               aria-label="Open cart"
             >
               <ShoppingBag className="h-5 w-5" />
@@ -87,13 +69,33 @@ export default function SiteHeader({ user }: Props) {
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
-              className="rounded-full border border-ink-line p-2 text-sand lg:hidden"
+              className="rounded-full border border-gold/25 p-2 text-sand lg:hidden"
               aria-label="Menu"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
+
+        <nav className="hidden border-t border-ink-line lg:block">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-1 px-4 py-2">
+            <Link href="/products" className="text-[11px] uppercase tracking-[0.18em] text-sand/70 hover:text-gold">
+              All pieces
+            </Link>
+            {CATEGORY_ORDER.map((category) => (
+              <Link
+                key={category}
+                href={`/products/${categorySlug(category)}`}
+                className="text-[11px] uppercase tracking-[0.18em] text-sand/70 hover:text-gold"
+              >
+                {category}
+              </Link>
+            ))}
+            <Link href="/contact" className="text-[11px] uppercase tracking-[0.18em] text-sand/70 hover:text-gold">
+              Contact
+            </Link>
+          </div>
+        </nav>
 
         {menuOpen ? (
           <div className="border-t border-ink-line bg-ink px-4 py-3 lg:hidden">

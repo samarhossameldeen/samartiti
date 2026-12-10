@@ -57,7 +57,7 @@ export default async function HomePage() {
 
       <section className="mx-auto max-w-6xl px-4 py-14">
         <div className="mb-6 flex items-end justify-between">
-          <h2 className="font-display text-2xl text-sand">{copy.shop.title}</h2>
+          <h2 className="font-display text-2xl text-sand">{copy.shop.featuredTitle}</h2>
           <Link href="/products" className="text-sm text-gold hover:text-gold-soft">
             View all
           </Link>
@@ -72,7 +72,7 @@ export default async function HomePage() {
       <section className="border-y border-ink-line bg-ink-soft/60">
         <div className="mx-auto max-w-6xl px-4 py-14">
           <h2 className="mb-6 font-display text-2xl text-sand">{copy.shop.filterLabel}</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {categories.map((category) => (
               <Link
                 key={category.name}
@@ -80,7 +80,7 @@ export default async function HomePage() {
                 className="card px-5 py-6 transition-colors hover:border-gold/60"
               >
                 <p className="font-display text-lg text-gold">{category.name}</p>
-                <p className="mt-1 text-sm text-muted">{category.count} pieces</p>
+                <p className="mt-1 text-sm text-muted">{category.count === 0 ? 'Nothing here yet' : `${category.count} ${category.count === 1 ? 'piece' : 'pieces'}`}</p>
               </Link>
             ))}
           </div>

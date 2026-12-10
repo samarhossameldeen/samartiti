@@ -16,7 +16,7 @@ export default async function SignInPage({
       <h1 className="font-display text-3xl text-sand">Sign in</h1>
       <p className="mt-2 text-sm text-muted">Welcome back.</p>
       {created ? (
-        <p className="mt-4 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-gold">
+        <p className="mt-4 alert-ok px-4 py-3 text-sm">
           Account created. Sign in to continue.
         </p>
       ) : null}

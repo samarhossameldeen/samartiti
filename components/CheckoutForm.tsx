@@ -35,7 +35,7 @@ export default function CheckoutForm({ error }: { error?: string }) {
 
       <div className="space-y-5">
         {error ? (
-          <p className="rounded-xl border border-maroon bg-maroon/30 px-4 py-3 text-sm text-sand">
+          <p className="alert-error px-4 py-3 text-sm">
             {error === 'fields'
               ? 'Please fill every required field.'
               : error === 'email'

@@ -33,7 +33,7 @@ export default async function CategoryPage({ params }: Props) {
         ← All pieces
       </Link>
       <h1 className="mt-3 font-display text-3xl text-sand">{name}</h1>
-      <p className="mt-2 text-sm text-muted">{products.length} pieces available</p>
+      <p className="mt-2 text-sm text-muted">{products.length === 0 ? 'No pieces in this category yet.' : `${products.length} ${products.length === 1 ? 'piece' : 'pieces'} available`}</p>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {products.map((product) => (
@@ -41,7 +41,15 @@ export default async function CategoryPage({ params }: Props) {
         ))}
       </div>
 
-      {products.length === 0 ? <p className="mt-8 text-sm text-muted">Nothing in this category yet.</p> : null}
+      {products.length === 0 ? (
+        <div className="card mt-8 px-6 py-10 text-center">
+          <p className="font-display text-lg text-sand">Nothing here yet</p>
+          <p className="mt-2 text-sm text-muted">This category is part of the shop and will fill up as pieces are added.</p>
+          <Link href="/products" className="mt-5 inline-block text-sm text-gold hover:text-gold-soft">
+            Browse all pieces
+          </Link>
+        </div>
+      ) : null}
     </div>
   );
 }

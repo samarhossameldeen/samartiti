@@ -4,7 +4,6 @@ import './globals.css';
 import { CartProvider } from '@/lib/cart';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
-import ChromeGate from '@/components/ChromeGate';
 import { currentUser } from '@/lib/session';
 import { CurrencyProvider } from '@/lib/currency-context';
 import { getRates } from '@/lib/currency';
@@ -19,14 +18,21 @@ export const metadata: Metadata = {
     default: 'SAMARTITI | Egyptian artifacts and treasures',
     template: '%s | SAMARTITI',
   },
-  description:
-    'SAMARTITI brings handcrafted Egyptian artifacts, statues, jewellery and souvenirs to collectors around the world.',
+  description: 'Egyptian statues, papyrus, jewellery and textiles, shipped from Cairo.',
   openGraph: {
     title: 'SAMARTITI',
-    description: 'Handcrafted Egyptian artifacts, statues, jewellery and souvenirs.',
+    description: 'Egyptian statues, papyrus, jewellery and textiles, shipped from Cairo.',
     type: 'website',
   },
-  icons: { icon: '/favicon.svg' },
+  icons: {
+    icon: [
+      { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+  manifest: '/manifest.webmanifest',
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -38,13 +44,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className={`${geistSans.variable} ${geistMono.variable} ${cinzel.variable} antialiased`}>
         <CurrencyProvider rates={rateTable.rates} updatedAt={rateTable.updatedAt}>
           <CartProvider>
-            <ChromeGate>
               <SiteHeader user={user ? { name: user.name ?? null, role: user.role } : null} />
-            </ChromeGate>
             <main className="min-h-[70vh]">{children}</main>
-            <ChromeGate>
               <SiteFooter />
-            </ChromeGate>
           </CartProvider>
         </CurrencyProvider>
       </body>

@@ -15,7 +15,9 @@ export const copy = {
     countLabel: (n: number) => `${n} pieces`,
     emptyCategory: 'No pieces in this category yet.',
     emptyShop: 'No pieces yet. New pieces are added regularly.',
-    filterLabel: 'Category',
+    filterLabel: 'Browse by category',
+    featuredTitle: 'Featured pieces',
+    countLabelOne: (n: number) => `${n} piece`,
   },
   /** One short line per piece. No history, materials, size or care claims. */
   taglines: {

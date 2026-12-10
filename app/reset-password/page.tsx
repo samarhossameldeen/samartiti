@@ -22,7 +22,7 @@ export default async function ResetPasswordPage({
     return (
       <div className="mx-auto max-w-md px-4 py-16">
         <h1 className="font-display text-3xl text-sand">Choose a new password</h1>
-        <p className="mt-4 rounded-xl border border-maroon bg-maroon/30 px-4 py-3 text-sm text-sand">
+        <p className="mt-4 alert-error px-4 py-3 text-sm">
           This page needs a reset link.
         </p>
         <Link href="/forgot-password" className="btn-gold mt-5">Request a link</Link>
@@ -34,7 +34,7 @@ export default async function ResetPasswordPage({
     <div className="mx-auto max-w-md px-4 py-16">
       <h1 className="font-display text-3xl text-sand">Choose a new password</h1>
       {message ? (
-        <p className="mt-4 rounded-xl border border-maroon bg-maroon/30 px-4 py-3 text-sm text-sand">{message}</p>
+        <p className="mt-4 alert-error px-4 py-3 text-sm">{message}</p>
       ) : null}
       <form action={resetPassword} className="card mt-6 space-y-4 p-6">
         <input type="hidden" name="token" value={token} />

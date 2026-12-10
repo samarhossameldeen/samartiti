@@ -1,6 +1,7 @@
 import { prisma } from './db';
+import { CATEGORY_ORDER } from './categories';
 
-export const CATEGORY_ORDER = ['Antiques', 'Souvenirs', 'Pardis', 'Clothes', 'Metals'] as const;
+export { CATEGORY_ORDER };
 
 export async function listProducts() {
   return prisma.product.findMany({ where: { active: true }, orderBy: [{ featured: 'desc' }, { id: 'asc' }] });
@@ -9,7 +10,7 @@ export async function listProducts() {
 export async function listCategories() {
   const rows = await prisma.product.groupBy({ by: ['category'], where: { active: true }, _count: { _all: true } });
   const counts = new Map(rows.map((r) => [r.category, r._count._all]));
-  return CATEGORY_ORDER.filter((c) => counts.has(c)).map((c) => ({ name: c, count: counts.get(c) ?? 0 }));
+  return CATEGORY_ORDER.map((c) => ({ name: c as string, count: counts.get(c) ?? 0 }));
 }
 
 export async function featuredProducts(limit = 4) {

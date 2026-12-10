@@ -26,12 +26,12 @@ export default async function ContactPage({
       <div className="mt-10 grid gap-8 md:grid-cols-2">
         <div className="card p-6">
           {sent ? (
-            <p className="mb-4 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-gold">
+            <p className="mb-4 alert-ok px-4 py-3 text-sm">
               Thank you, your message is with us. We will reply by email.
             </p>
           ) : null}
           {error ? (
-            <p className="mb-4 rounded-xl border border-maroon bg-maroon/30 px-4 py-3 text-sm text-sand">
+            <p className="mb-4 alert-error px-4 py-3 text-sm">
               Please fill in your name, a valid email and a message.
             </p>
           ) : null}

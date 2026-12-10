@@ -6,7 +6,7 @@ import { categorySlug } from '@/lib/categories';
 
 export const metadata: Metadata = {
   title: 'All pieces',
-  description: 'Every SAMARTITI piece: papyrus, statues, jewellery, clothing and metalwork from Egypt.',
+  description: 'Every SAMARTITI piece: statues, papyrus, jewellery, home décor and textiles, shipped from Cairo.',
 };
 
 export default async function ProductsPage() {
