@@ -1,46 +1,48 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Cinzel } from "next/font/google";
-import { CartProvider } from "@/app/lib/cartContext";
-import "./globals.css";
+import type { Metadata } from 'next';
+import { Geist, Geist_Mono, Cinzel } from 'next/font/google';
+import './globals.css';
+import { CartProvider } from '@/lib/cart';
+import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
+import { currentUser } from '@/lib/session';
+import { CurrencyProvider } from '@/lib/currency-context';
+import { getRates } from '@/lib/currency';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
-  subsets: ["latin"],
-});
+const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
+const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
+const cinzel = Cinzel({ variable: '--font-cinzel', subsets: ['latin'], weight: ['400', '600', '700'] });
 
 export const metadata: Metadata = {
-  title: "Samartety - Shop Now",
-  description: "Samartety - Your Premium E-Commerce Store",
-  icons: {
-    icon: "/favicon.svg",
+  metadataBase: new URL(process.env.NEXTAUTH_URL ?? 'http://localhost:3000'),
+  title: {
+    default: 'SAMARTITI | Egyptian artifacts and treasures',
+    template: '%s | SAMARTITI',
   },
+  description:
+    'SAMARTITI brings handcrafted Egyptian artifacts, statues, jewellery and souvenirs to collectors around the world.',
+  openGraph: {
+    title: 'SAMARTITI',
+    description: 'Handcrafted Egyptian artifacts, statues, jewellery and souvenirs.',
+    type: 'website',
+  },
+  icons: { icon: '/favicon.svg' },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const user = await currentUser();
+  const rateTable = await getRates();
+
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${cinzel.variable} antialiased`}
-      >
-        <CartProvider>
-          {children}
-        </CartProvider>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${cinzel.variable} antialiased`}>
+        <CurrencyProvider rates={rateTable.rates} updatedAt={rateTable.updatedAt}>
+          <CartProvider>
+            <SiteHeader user={user ? { name: user.name ?? null, role: user.role } : null} />
+            <main className="min-h-[70vh]">{children}</main>
+            <SiteFooter />
+          </CartProvider>
+        </CurrencyProvider>
       </body>
     </html>
   );
 }
-

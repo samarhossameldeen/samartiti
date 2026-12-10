@@ -1,469 +1,296 @@
-'use client';
-
-import { useState, useEffect } from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Upload, Search } from 'lucide-react';
-import { products, type Product } from '@/app/lib/products';
-import { sectionBackgrounds, type SectionBackgrounds } from '@/app/lib/sections';
-import EgyptianLogo from '@/app/components/EgyptianLogo';
+import { readdir } from 'node:fs/promises';
+import path from 'node:path';
+import { prisma } from '@/lib/db';
+import { requireAdmin } from '@/lib/session';
+import { CATEGORY_ORDER } from '@/lib/categories';
+import { formatDate, formatEGP } from '@/lib/money';
+import { saveProduct, deleteProduct, uploadMedia, deleteMedia, setOrderStatus, markMessageHandled } from './actions';
 
-export default function AdminPanel() {
-  const [isMounted, setIsMounted] = useState(false);
-  const [activeTab, setActiveTab] = useState<'products' | 'sections'>('products');
-  const [editableItems, setEditableItems] = useState<Product[]>([]);
-  const [sectionData, setSectionData] = useState<SectionBackgrounds | null>(null);
-  const [password, setPassword] = useState('');
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [editingId, setEditingId] = useState<number | null>(null);
-  const [editingSection, setEditingSection] = useState<keyof SectionBackgrounds | null>(null);
-  const [productForm, setProductForm] = useState<{ name: string; description: string; price: number; imageUrl: string; category: '' | 'Antiques' | 'Souvenirs' | 'Pardis' | 'Clothes' | 'Metals' }>({ name: '', description: '', price: 0, imageUrl: '', category: '' });
-  const [sectionForm, setSectionForm] = useState({ image: '', title: '', subtitle: '' });
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+export const metadata: Metadata = { title: 'Store dashboard' };
+export const dynamic = 'force-dynamic';
 
-  useEffect(() => {
-    setIsMounted(true);
-    setEditableItems(products);
-    setSectionData(sectionBackgrounds);
-  }, []);
+const TABS = ['products', 'orders', 'messages', 'media', 'resets'] as const;
+type Tab = (typeof TABS)[number];
 
-  if (!isMounted) {
-    return null;
-  }
+export default async function AdminPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string; saved?: string; deleted?: string; error?: string; uploaded?: string }>;
+}) {
+  const admin = await requireAdmin();
+  const params = await searchParams;
+  const tab: Tab = (TABS as readonly string[]).includes(params.tab ?? '') ? (params.tab as Tab) : 'products';
 
-  const ADMIN_PASSWORD = 'samartety2025';
+  const [products, orders, messages, files, resets] = await Promise.all([
+    prisma.product.findMany({ orderBy: { id: 'desc' } }),
+    prisma.order.findMany({ orderBy: { createdAt: 'desc' }, include: { items: true }, take: 50 }),
+    prisma.contactMessage.findMany({ orderBy: { createdAt: 'desc' }, take: 50 }),
+    readdir(path.join(process.cwd(), 'public', 'uploads')).catch(() => [] as string[]),
+    prisma.passwordResetToken.findMany({
+      where: { usedAt: null, expiresAt: { gt: new Date() } },
+      orderBy: { createdAt: 'desc' },
+      include: { user: { select: { email: true } } },
+      take: 20,
+    }),
+  ]);
 
-  const handleLogin = () => {
-    if (password === ADMIN_PASSWORD) {
-      setIsAuthenticated(true);
-      setPassword('');
-    } else {
-      alert('Invalid password');
-    }
-  };
-
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>, isProduct: boolean = true) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const imageData = event.target?.result as string;
-        if (isProduct) {
-          setProductForm({ ...productForm, imageUrl: imageData });
-        } else {
-          setSectionForm({ ...sectionForm, image: imageData });
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const handleEditProduct = (id: number) => {
-    const product = editableItems.find((p) => p.id === id);
-    if (product) {
-      setEditingId(id);
-      setProductForm({
-        name: product.name,
-        description: product.description,
-        price: product.price,
-        imageUrl: product.image,
-        category: product.category as '' | 'Antiques' | 'Souvenirs' | 'Pardis' | 'Clothes' | 'Metals',
-      });
-    }
-  };
-
-  const handleSaveProduct = (id: number) => {
-    setEditableItems(
-      editableItems.map((p) =>
-        p.id === id
-          ? { ...p, name: productForm.name, description: productForm.description, price: productForm.price, image: productForm.imageUrl, category: productForm.category as Product['category'] }
-          : p
-      )
-    );
-    setEditingId(null);
-    alert('Product updated successfully!');
-  };
-
-  const handleEditSection = (section: keyof SectionBackgrounds) => {
-    if (!sectionData) return;
-    setEditingSection(section);
-    setSectionForm({
-      image: sectionData[section].image,
-      title: sectionData[section].title,
-      subtitle: sectionData[section].subtitle,
-    });
-  };
-
-  const handleSaveSection = (section: keyof SectionBackgrounds) => {
-    if (!sectionData) return;
-    setSectionData({
-      ...sectionData,
-      [section]: { image: sectionForm.image, title: sectionForm.title, subtitle: sectionForm.subtitle },
-    });
-    setEditingSection(null);
-    alert('Section background updated!');
-  };
-
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-20 left-20 w-72 h-72 bg-yellow-500/10 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-20 right-20 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
-        </div>
-        
-        <div className="relative bg-white/10 backdrop-blur-xl rounded-2xl shadow-2xl p-8 max-w-md w-full border border-white/20 animate-scaleIn">
-          <div className="flex justify-center mb-6">
-            <div className="hover:scale-110 transition-transform duration-300">
-              <EgyptianLogo size={50} />
-            </div>
-          </div>
-          <h1 className="text-3xl font-bold text-white mb-2 text-center">
-            Admin Panel
-          </h1>
-          <p className="text-slate-400 text-center mb-6">Manage your website</p>
-          <div className="space-y-4">
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
-              placeholder="Enter admin password"
-              className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl focus:outline-none focus:border-yellow-400 text-white placeholder-slate-400 glass transition-all"
-            />
-            <button
-              onClick={handleLogin}
-              className="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 text-slate-900 py-3 rounded-xl font-bold hover:from-yellow-300 hover:to-yellow-400 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-yellow-500/30"
-            >
-              Login
-            </button>
-            <Link href="/">
-              <button className="w-full bg-white/10 text-white py-3 rounded-xl font-semibold hover:bg-white/20 transition-all duration-300 border border-white/20">
-                Back to Home
-              </button>
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const mediaFiles = files.filter((file) => !file.startsWith('.'));
+  const baseUrl = process.env.NEXTAUTH_URL ?? '';
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 page-transition">
-      <nav className="bg-gradient-to-r from-slate-900 to-slate-800 text-white shadow-xl">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="hover:scale-110 transition-transform duration-300">
-              <EgyptianLogo size={50} />
-            </div>
-            <span className="font-bold text-lg">Admin Panel</span>
-          </div>
-          <div className="flex gap-3">
-            <button
-              onClick={() => setIsAuthenticated(false)}
-              className="px-4 py-2 bg-red-500/20 text-red-400 rounded-lg hover:bg-red-500/30 transition-all duration-300 hover:scale-105"
-            >
-              Logout
-            </button>
-            <Link href="/">
-              <button className="px-4 py-2 bg-yellow-500/20 text-yellow-400 rounded-lg hover:bg-yellow-500/30 transition-all duration-300 hover:scale-105">
-                Home
-              </button>
-            </Link>
-          </div>
+    <div className="mx-auto max-w-6xl px-4 py-10">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="font-display text-3xl text-sand">Store dashboard</h1>
+          <p className="mt-1 text-sm text-muted">Signed in as {admin.email}</p>
         </div>
+        <Link href="/" className="btn-ghost px-4 py-2 text-sm">View site</Link>
+      </div>
+
+      <nav className="mt-6 flex flex-wrap gap-2">
+        {TABS.map((item) => (
+          <Link
+            key={item}
+            href={`/admin?tab=${item}`}
+            className={`rounded-full border px-4 py-2 text-sm capitalize ${
+              tab === item ? 'border-gold bg-gold/10 text-gold' : 'border-gold/25 text-sand/80 hover:border-gold'
+            }`}
+          >
+            {item}
+            {item === 'messages' ? ` (${messages.filter((m) => !m.handled).length} new)` : ''}
+          </Link>
+        ))}
       </nav>
 
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="flex gap-4 mb-8 border-b border-slate-200 dark:border-slate-700">
-          <button
-            onClick={() => setActiveTab('products')}
-            className={`px-6 py-3 font-semibold transition-all duration-300 ${
-              activeTab === 'products'
-                ? 'text-yellow-600 dark:text-yellow-400 border-b-4 border-yellow-500'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
-            }`}
-          >
-            📦 Products ({editableItems.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('sections')}
-            className={`px-6 py-3 font-semibold transition-all duration-300 ${
-              activeTab === 'sections'
-                ? 'text-yellow-600 dark:text-yellow-400 border-b-4 border-yellow-500'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
-            }`}
-          >
-            🖼️ Sections
-          </button>
-        </div>
+      {params.error ? (
+        <p className="mt-4 rounded-xl border border-maroon bg-maroon/30 px-4 py-3 text-sm text-sand">
+          Could not save: {decodeURIComponent(params.error)}
+        </p>
+      ) : null}
+      {params.saved || params.uploaded || params.deleted ? (
+        <p className="mt-4 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-gold">Saved.</p>
+      ) : null}
 
-        {activeTab === 'products' && (
-          <div>
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-6 animate-fadeInUp">
-              Manage Products
-            </h2>
-            
-            <div className="mb-8 space-y-4">
-              <div className="flex gap-4 flex-col md:flex-row">
-                <div className="flex-1 relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
-                  <input
-                    type="text"
-                    placeholder="Search products..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-yellow-400 dark:bg-slate-800 dark:text-white transition-all"
-                  />
-                </div>
-                <select
-                  value={selectedCategory || ''}
-                  onChange={(e) => setSelectedCategory(e.target.value || null)}
-                  className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-yellow-400 dark:bg-slate-800 dark:text-white transition-all"
-                >
-                  <option value="">All Categories</option>
-                  <option value="Antiques">Antiques</option>
-                  <option value="Souvenirs">Souvenirs</option>
-                  <option value="Pardis">Pardis (Jewelry)</option>
-                  <option value="Clothes">Clothes</option>
-                  <option value="Metals">Metals</option>
+      {tab === 'products' ? (
+        <section className="mt-8 space-y-8">
+          <div className="card p-5">
+            <h2 className="font-display text-lg text-gold">Add a piece</h2>
+            <form action={saveProduct} className="mt-4 grid gap-4 md:grid-cols-2">
+              <div>
+                <label className="label" htmlFor="new-name">Name</label>
+                <input id="new-name" name="name" required className="field" />
+              </div>
+              <div>
+                <label className="label" htmlFor="new-category">Category</label>
+                <select id="new-category" name="category" required className="field" defaultValue="Antiques">
+                  {CATEGORY_ORDER.map((category) => (
+                    <option key={category} value={category}>{category}</option>
+                  ))}
                 </select>
               </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {editableItems
-                .filter((product) => {
-                  const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                    product.description.toLowerCase().includes(searchQuery.toLowerCase());
-                  const matchesCategory = !selectedCategory || product.category === selectedCategory;
-                  return matchesSearch && matchesCategory;
-                })
-                .map((product, index) => (
-                  <div 
-                    key={product.id} 
-                    className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg overflow-hidden border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 stagger-item"
-                    style={{ animationDelay: `${index * 0.05}s` }}
-                  >
-                    <div className="w-full h-48 bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center overflow-hidden relative group">
-                      {editingId === product.id ? (
-                        <div className="w-full h-full relative">
-                          <img
-                            src={productForm.imageUrl}
-                            alt={product.name}
-                            className="w-full h-full object-cover"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src =
-                                'https://via.placeholder.com/300x300?text=Upload+Image';
-                            }}
-                          />
-                          <label className="absolute inset-0 flex items-center justify-center bg-black/50 cursor-pointer hover:bg-black/70 transition-colors">
-                            <div className="text-center">
-                              <Upload className="w-8 h-8 text-white mx-auto mb-2" />
-                              <span className="text-white text-sm">Click to upload</span>
-                            </div>
-                            <input
-                              type="file"
-                              accept="image/*"
-                              onChange={(e) => handleFileUpload(e, true)}
-                              className="hidden"
-                            />
-                          </label>
-                        </div>
-                      ) : (
-                        <img
-                          src={product.image}
-                          alt={product.name}
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src =
-                              'https://via.placeholder.com/300x300?text=Image+Not+Found';
-                          }}
-                        />
-                      )}
-                    </div>
-                    <div className="p-6 bg-white dark:bg-slate-800">
-                      {editingId === product.id ? (
-                        <div className="space-y-4">
-                          <input
-                            type="text"
-                            value={productForm.name}
-                            onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
-                            className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-yellow-400 dark:bg-slate-700 dark:text-white"
-                            placeholder="Product name"
-                          />
-                          <textarea
-                            value={productForm.description}
-                            onChange={(e) => setProductForm({ ...productForm, description: e.target.value })}
-                            rows={3}
-                            className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-yellow-400 dark:bg-slate-700 dark:text-white"
-                            placeholder="Description"
-                          />
-                          <input
-                            type="number"
-                            step="0.01"
-                            value={productForm.price}
-                            onChange={(e) => setProductForm({ ...productForm, price: parseFloat(e.target.value) })}
-                            className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-yellow-400 dark:bg-slate-700 dark:text-white"
-                            placeholder="Price"
-                          />
-                          <select
-                            value={productForm.category}
-                            onChange={(e) => setProductForm({ ...productForm, category: e.target.value as '' | 'Antiques' | 'Souvenirs' | 'Pardis' | 'Clothes' | 'Metals' })}
-                            className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-yellow-400 dark:bg-slate-700 dark:text-white"
-                          >
-                            <option value="">Select Category</option>
-                            <option value="Antiques">Antiques</option>
-                            <option value="Souvenirs">Souvenirs</option>
-                            <option value="Pardis">Pardis (Jewelry)</option>
-                            <option value="Clothes">Clothes</option>
-                            <option value="Metals">Metals</option>
-                          </select>
-                          <div className="flex gap-2">
-                            <button
-                              onClick={() => handleSaveProduct(product.id)}
-                              className="flex-1 bg-green-500 text-white py-2 rounded-lg font-semibold hover:bg-green-600 transition-all duration-300 hover:scale-105"
-                            >
-                              Save
-                            </button>
-                            <button
-                              onClick={() => setEditingId(null)}
-                              className="flex-1 bg-slate-200 dark:bg-slate-600 text-slate-700 dark:text-white py-2 rounded-lg font-semibold hover:bg-slate-300 dark:hover:bg-slate-500 transition-all duration-300"
-                            >
-                              Cancel
-                            </button>
-                          </div>
-                        </div>
-                      ) : (
-                        <>
-                          <div className="mb-3 pb-3 border-b border-slate-100 dark:border-slate-700">
-                            <div className="flex items-center justify-between">
-                              <p className="text-xs text-slate-500 font-semibold">ID: {product.id}</p>
-                              <p className="text-sm font-semibold bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 px-3 py-1 rounded-full">
-                                {product.category}
-                              </p>
-                            </div>
-                          </div>
-                          <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 line-clamp-1">
-                            {product.name}
-                          </h3>
-                          <p className="text-sm text-slate-600 dark:text-slate-400 mb-4 line-clamp-2">
-                            {product.description}
-                          </p>
-                          <div className="flex items-center justify-between">
-                            <p className="text-xl font-bold text-yellow-500">${product.price.toFixed(2)}</p>
-                            <button
-                              onClick={() => handleEditProduct(product.id)}
-                              className="px-4 py-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-lg font-semibold hover:bg-yellow-500 dark:hover:bg-yellow-500 transition-all duration-300 hover:scale-105"
-                            >
-                              Edit
-                            </button>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                ))}
-            </div>
+              <div>
+                <label className="label" htmlFor="new-price">Price in EGP</label>
+                <input id="new-price" name="priceEGP" type="number" min="1" step="1" required className="field" />
+              </div>
+              <div>
+                <label className="label" htmlFor="new-image">Photo (upload)</label>
+                <input id="new-image" name="image" type="file" accept="image/*" className="field" />
+              </div>
+              <div className="md:col-span-2">
+                <label className="label" htmlFor="new-image-url">or image path / URL</label>
+                <input id="new-image-url" name="imageUrl" className="field" placeholder="/uploads/my-photo.jpg" />
+              </div>
+              <div className="md:col-span-2">
+                <label className="label" htmlFor="new-description">Description</label>
+                <textarea id="new-description" name="description" rows={3} required className="field" />
+              </div>
+              <label className="flex items-center gap-2 text-sm text-muted">
+                <input type="checkbox" name="featured" /> Show on the home page
+              </label>
+              <label className="flex items-center gap-2 text-sm text-muted">
+                <input type="checkbox" name="active" defaultChecked /> Visible in the shop
+              </label>
+              <div className="md:col-span-2">
+                <button type="submit" className="btn-gold">Save piece</button>
+              </div>
+            </form>
           </div>
-        )}
 
-        {activeTab === 'sections' && sectionData && (
-          <div>
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4 animate-fadeInUp">
-              Section Backgrounds
-            </h2>
-            <p className="text-slate-600 dark:text-slate-400 mb-8 animate-fadeInUp delay-100">
-              Upload Egyptian photos for your home page and category sections
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {Object.entries(sectionData).map(([key, section], index) => (
-                <div 
-                  key={key} 
-                  className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg overflow-hidden border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 stagger-item"
-                  style={{ animationDelay: `${index * 0.1}s` }}
-                >
-                  <div className="w-full h-48 bg-slate-200 dark:bg-slate-700 overflow-hidden relative group">
-                    <img
-                      src={section.image}
-                      alt={key}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src =
-                          'https://via.placeholder.com/400x200?text=No+Image';
-                      }}
-                    />
-                    {editingSection === key && (
-                      <label className="absolute inset-0 flex items-center justify-center bg-black/50 cursor-pointer hover:bg-black/70 transition-colors">
-                        <div className="text-center">
-                          <Upload className="w-10 h-10 text-white mx-auto mb-2" />
-                          <span className="text-white text-sm">Click to upload</span>
-                        </div>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          onChange={(e) => handleFileUpload(e, false)}
-                          className="hidden"
-                        />
-                      </label>
-                    )}
+          <div className="space-y-3">
+            <h2 className="font-display text-lg text-sand">{products.length} pieces</h2>
+            {products.map((product) => (
+              <details key={product.id} className="card p-4">
+                <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-3 text-sm">
+                  <span className="text-sand">
+                    {product.name}
+                    {!product.active ? <span className="ml-2 text-xs text-muted">(hidden)</span> : null}
+                    {product.featured ? <span className="ml-2 text-xs text-gold">featured</span> : null}
+                  </span>
+                  <span className="text-muted">{product.category} · {formatEGP(product.priceEGP)}</span>
+                </summary>
+
+                <form action={saveProduct} className="mt-4 grid gap-4 md:grid-cols-2">
+                  <input type="hidden" name="id" value={product.id} />
+                  <div>
+                    <label className="label">Name</label>
+                    <input name="name" defaultValue={product.name} required className="field" />
                   </div>
-                  <div className="p-6 bg-white dark:bg-slate-800">
-                    {editingSection === key ? (
-                      <div className="space-y-4">
-                        <input
-                          type="text"
-                          value={sectionForm.title}
-                          onChange={(e) => setSectionForm({ ...sectionForm, title: e.target.value })}
-                          className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-yellow-400 dark:bg-slate-700 dark:text-white"
-                          placeholder="Section title"
-                        />
-                        <textarea
-                          value={sectionForm.subtitle}
-                          onChange={(e) => setSectionForm({ ...sectionForm, subtitle: e.target.value })}
-                          rows={2}
-                          className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-yellow-400 dark:bg-slate-700 dark:text-white"
-                          placeholder="Subtitle"
-                        />
-                        <div className="flex gap-2">
-                          <button
-                            onClick={() => handleSaveSection(key as keyof SectionBackgrounds)}
-                            className="flex-1 bg-green-500 text-white py-2 rounded-lg font-semibold hover:bg-green-600 transition-all duration-300 hover:scale-105"
-                          >
-                            Save
-                          </button>
-                          <button
-                            onClick={() => setEditingSection(null)}
-                            className="flex-1 bg-slate-200 dark:bg-slate-600 text-slate-700 dark:text-white py-2 rounded-lg font-semibold hover:bg-slate-300 dark:hover:bg-slate-500 transition-all duration-300"
-                          >
-                            Cancel
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <>
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 capitalize">
-                          {key} Section
-                        </h3>
-                        <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">
-                          {section.title}
-                        </p>
-                        <button
-                          onClick={() => handleEditSection(key as keyof SectionBackgrounds)}
-                          className="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 text-slate-900 py-2 rounded-lg font-semibold hover:from-yellow-300 hover:to-yellow-400 transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2"
-                        >
-                          <Upload size={18} /> Edit Background
-                        </button>
-                      </>
-                    )}
+                  <div>
+                    <label className="label">Category</label>
+                    <select name="category" defaultValue={product.category} className="field">
+                      {CATEGORY_ORDER.map((category) => (
+                        <option key={category} value={category}>{category}</option>
+                      ))}
+                    </select>
                   </div>
+                  <div>
+                    <label className="label">Price in EGP</label>
+                    <input name="priceEGP" type="number" min="1" step="1" defaultValue={product.priceEGP} className="field" />
+                  </div>
+                  <div>
+                    <label className="label">Replace photo</label>
+                    <input name="image" type="file" accept="image/*" className="field" />
+                  </div>
+                  <div className="md:col-span-2">
+                    <label className="label">Image path</label>
+                    <input name="imageUrl" defaultValue={product.imageUrl} className="field" />
+                  </div>
+                  <div className="md:col-span-2">
+                    <label className="label">Description</label>
+                    <textarea name="description" rows={3} defaultValue={product.description} className="field" />
+                  </div>
+                  <label className="flex items-center gap-2 text-sm text-muted">
+                    <input type="checkbox" name="featured" defaultChecked={product.featured} /> Featured
+                  </label>
+                  <label className="flex items-center gap-2 text-sm text-muted">
+                    <input type="checkbox" name="active" defaultChecked={product.active} /> Visible
+                  </label>
+                  <div className="md:col-span-2">
+                    <button type="submit" className="btn-gold px-4 py-2 text-sm">Save changes</button>
+                  </div>
+                </form>
+
+                <form action={deleteProduct} className="mt-2">
+                  <input type="hidden" name="id" value={product.id} />
+                  <button type="submit" className="text-xs text-muted underline hover:text-sand">
+                    Delete this piece
+                  </button>
+                </form>
+              </details>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {tab === 'orders' ? (
+        <section className="mt-8 space-y-3">
+          {orders.length === 0 ? <p className="text-sm text-muted">No orders yet.</p> : null}
+          {orders.map((order) => (
+            <div key={order.id} className="card p-4 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-sand">{order.number} · {order.customerName}</p>
+                  <p className="text-muted">{order.customerEmail} · {order.customerPhone}</p>
+                  <p className="text-muted">{order.address}, {order.city}, {order.country}</p>
+                  <p className="text-muted">{formatDate(order.createdAt)}</p>
                 </div>
-              ))}
+                <div className="text-right">
+                  <p className="text-gold">{formatEGP(order.totalEGP)}</p>
+                  <form action={setOrderStatus} className="mt-2 flex items-center gap-2">
+                    <input type="hidden" name="id" value={order.id} />
+                    <select name="status" defaultValue={order.status} className="field w-auto py-1 text-xs">
+                      {['PENDING_PAYMENT', 'PAID', 'SHIPPED', 'DELIVERED', 'CANCELLED'].map((status) => (
+                        <option key={status} value={status}>{status.replace('_', ' ')}</option>
+                      ))}
+                    </select>
+                    <button type="submit" className="btn-ghost px-3 py-1 text-xs">Update</button>
+                  </form>
+                </div>
+              </div>
+              <ul className="mt-3 space-y-1 text-muted">
+                {order.items.map((item) => (
+                  <li key={item.id}>{item.quantity} × {item.name}</li>
+                ))}
+              </ul>
             </div>
+          ))}
+        </section>
+      ) : null}
+
+      {tab === 'messages' ? (
+        <section className="mt-8 space-y-3">
+          {messages.length === 0 ? <p className="text-sm text-muted">No messages yet.</p> : null}
+          {messages.map((message) => (
+            <div key={message.id} className="card p-4 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sand">{message.name} · {message.email}</p>
+                <p className="text-xs text-muted">{formatDate(message.createdAt)}</p>
+              </div>
+              <p className="mt-2 whitespace-pre-line text-muted">{message.message}</p>
+              <form action={markMessageHandled} className="mt-3">
+                <input type="hidden" name="id" value={message.id} />
+                <input type="hidden" name="handled" value={message.handled ? '0' : '1'} />
+                <button type="submit" className="btn-ghost px-3 py-1 text-xs">
+                  {message.handled ? 'Mark as new' : 'Mark as handled'}
+                </button>
+              </form>
+            </div>
+          ))}
+        </section>
+      ) : null}
+
+      {tab === 'media' ? (
+        <section className="mt-8 space-y-6">
+          <div className="card p-5">
+            <h2 className="font-display text-lg text-gold">Upload a brand or product image</h2>
+            <form action={uploadMedia} className="mt-4 flex flex-wrap items-end gap-3">
+              <div>
+                <label className="label" htmlFor="media-file">Image file</label>
+                <input id="media-file" name="file" type="file" accept="image/*" required className="field" />
+              </div>
+              <button type="submit" className="btn-gold">Upload</button>
+            </form>
+            <p className="mt-2 text-xs text-muted">JPG, PNG, WEBP or AVIF, up to 6 MB.</p>
           </div>
-        )}
-      </div>
+
+          <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {mediaFiles.map((file) => (
+              <div key={file} className="card overflow-hidden text-xs">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/uploads/${file}`} alt={file} className="h-36 w-full object-cover" />
+                <div className="flex items-center justify-between gap-2 p-2">
+                  <code className="truncate text-muted">/uploads/{file}</code>
+                  <form action={deleteMedia}>
+                    <input type="hidden" name="url" value={`/uploads/${file}`} />
+                    <button type="submit" className="text-muted underline hover:text-sand">Delete</button>
+                  </form>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {tab === 'resets' ? (
+        <section className="mt-8 space-y-3">
+          <p className="text-sm text-muted">
+            Password reset links waiting to be sent. Email is not connected yet, so copy the link and send it
+            to the customer yourself. Each link works once and expires after one hour.
+          </p>
+          {resets.length === 0 ? <p className="text-sm text-muted">No open requests.</p> : null}
+          {resets.map((reset) => (
+            <div key={reset.id} className="card p-4 text-sm">
+              <p className="text-sand">{reset.user.email}</p>
+              <p className="text-xs text-muted">Requested {formatDate(reset.createdAt)}</p>
+              <code className="mt-2 block truncate text-xs text-gold">
+                {baseUrl}/reset-password?token={reset.token}
+              </code>
+            </div>
+          ))}
+        </section>
+      ) : null}
     </div>
   );
 }
-

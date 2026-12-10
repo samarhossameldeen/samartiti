@@ -1,0 +1,104 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import ProductPhoto from '@/components/ProductPhoto';
+import { notFound } from 'next/navigation';
+import { Package, ShieldCheck } from 'lucide-react';
+import AddToCart from '@/components/AddToCart';
+import { formatEGP } from '@/lib/money';
+import Price from '@/components/Price';
+import { productBySlug, productsByCategory } from '@/lib/products';
+import { categorySlug } from '@/lib/categories';
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await productBySlug(slug);
+  if (!product) return { title: 'Piece not found' };
+  return { title: product.name, description: product.description };
+}
+
+export default async function ProductPage({ params }: Props) {
+  const { slug } = await params;
+  const product = await productBySlug(slug);
+  if (!product || !product.active) notFound();
+
+  const related = (await productsByCategory(product.category)).filter((item) => item.id !== product.id).slice(0, 3);
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10">
+      <Link href={`/products/${categorySlug(product.category)}`} className="text-sm text-muted hover:text-gold">
+        ← {product.category}
+      </Link>
+
+      <div className="mt-6 grid gap-10 md:grid-cols-2">
+        <div className="relative aspect-square overflow-hidden rounded-2xl border border-gold/20">
+          <ProductPhoto
+            src={product.imageUrl}
+            alt={product.name}
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-contain"
+          />
+        </div>
+
+        <div>
+          <p className="text-xs uppercase tracking-[0.3em] text-gold">{product.category}</p>
+          <h1 className="mt-3 font-display text-3xl text-sand">{product.name}</h1>
+          <p className="mt-4 text-2xl text-gold"><Price egp={product.priceEGP} /></p>
+          <p className="mt-5 leading-relaxed text-muted">{product.description}</p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <AddToCart
+              product={{
+                id: product.id,
+                slug: product.slug,
+                name: product.name,
+                priceEGP: product.priceEGP,
+                imageUrl: product.imageUrl,
+              }}
+              className="btn-gold px-6 py-3"
+              label="Add to bag"
+            />
+            <Link href="/checkout" className="btn-ghost">
+              Checkout
+            </Link>
+          </div>
+
+          <ul className="mt-8 space-y-3 text-sm text-muted">
+            <li className="flex items-center gap-2">
+              <Package className="h-4 w-4 text-gold" /> Packed and shipped from Cairo
+            </li>
+            <li className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-gold" /> Condition checked before dispatch
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {related.length > 0 ? (
+        <section className="mt-14">
+          <h2 className="mb-5 font-display text-xl text-sand">More from {product.category}</h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((item) => (
+              <Link key={item.id} href={`/product/${item.slug}`} className="card flex gap-4 p-3 hover:border-gold/50">
+                <ProductPhoto
+                  src={item.imageUrl}
+                  alt={item.name}
+                  width={80}
+                  height={80}
+                  className="h-20 w-20 rounded-lg object-contain"
+                />
+                <div>
+                  <p className="text-sm text-sand">{item.name}</p>
+                  <p className="text-sm text-gold">{formatEGP(item.priceEGP)}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </div>
+  );
+}

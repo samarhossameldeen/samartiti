@@ -43,3 +43,9 @@ next-env.d.ts
 # svg
 public/vercel.svg
 public/vercel.svg
+
+# local database and uploads
+/prisma/dev.db
+/prisma/dev.db-journal
+/public/uploads/*
+!/public/uploads/.gitkeep

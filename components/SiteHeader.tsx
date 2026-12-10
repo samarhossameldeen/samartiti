@@ -1,0 +1,137 @@
+'use client';
+
+import Link from 'next/link';
+import Image from 'next/image';
+import { useState } from 'react';
+import { Menu, ShoppingBag, X } from 'lucide-react';
+import { useCart } from '@/lib/cart';
+import { CATEGORY_ORDER, categorySlug } from '@/lib/categories';
+import CartDrawer from './CartDrawer';
+import CurrencySwitch from './CurrencySwitch';
+import SignOutButton from './SignOutButton';
+
+type Props = { user: { name: string | null; role: string } | null };
+
+export default function SiteHeader({ user }: Props) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+  const { count, ready } = useCart();
+
+  return (
+    <>
+      <header className="sticky top-0 z-40 border-b border-gold/15 bg-ink/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
+          <Link href="/" className="flex items-center gap-3">
+            <Image src="/logo.svg" alt="SAMARTITI" width={40} height={40} className="h-10 w-10 rounded-full" />
+            <span className="hidden font-display text-lg tracking-[0.22em] text-gold sm:inline">SAMARTITI</span>
+          </Link>
+
+          <nav className="hidden items-center gap-1 lg:flex">
+            <Link href="/products" className="rounded-full px-3 py-2 text-sm text-sand/80 hover:text-gold">
+              All pieces
+            </Link>
+            {CATEGORY_ORDER.map((category) => (
+              <Link
+                key={category}
+                href={`/products/${categorySlug(category)}`}
+                className="rounded-full px-3 py-2 text-sm text-sand/80 hover:text-gold"
+              >
+                {category}
+              </Link>
+            ))}
+            <Link href="/contact" className="rounded-full px-3 py-2 text-sm text-sand/80 hover:text-gold">
+              Contact
+            </Link>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <div className="hidden sm:block">
+              <CurrencySwitch />
+            </div>
+            {user ? (
+              <Link
+                href={user.role === 'ADMIN' ? '/admin' : '/account'}
+                className="hidden rounded-full border border-gold/30 px-4 py-2 text-sm text-sand hover:border-gold sm:inline-flex"
+              >
+                {user.role === 'ADMIN' ? 'Admin' : (user.name ?? 'Account')}
+              </Link>
+            ) : (
+              <Link
+                href="/signin"
+                className="hidden rounded-full border border-gold/30 px-4 py-2 text-sm text-sand hover:border-gold sm:inline-flex"
+              >
+                Sign in
+              </Link>
+            )}
+
+            {user ? (
+              <div className="hidden sm:block">
+                <SignOutButton />
+              </div>
+            ) : null}
+
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              className="relative rounded-full border border-gold/30 p-2 text-sand hover:border-gold"
+              aria-label="Open cart"
+            >
+              <ShoppingBag className="h-5 w-5" />
+              {ready && count > 0 ? (
+                <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-semibold text-ink">
+                  {count}
+                </span>
+              ) : null}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              className="rounded-full border border-gold/30 p-2 text-sand lg:hidden"
+              aria-label="Menu"
+            >
+              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+
+        {menuOpen ? (
+          <div className="border-t border-gold/15 bg-ink px-4 py-3 lg:hidden">
+            <div className="flex flex-col gap-1">
+              <Link href="/products" className="py-2 text-sand/90" onClick={() => setMenuOpen(false)}>
+                All pieces
+              </Link>
+              {CATEGORY_ORDER.map((category) => (
+                <Link
+                  key={category}
+                  href={`/products/${categorySlug(category)}`}
+                  className="py-2 text-sand/90"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {category}
+                </Link>
+              ))}
+              <Link href="/contact" className="py-2 text-sand/90" onClick={() => setMenuOpen(false)}>
+                Contact
+              </Link>
+              <Link href={user ? (user.role === 'ADMIN' ? '/admin' : '/account') : '/signin'} className="py-2 text-gold" onClick={() => setMenuOpen(false)}>
+                {user ? (user.role === 'ADMIN' ? 'Admin' : 'My account') : 'Sign in'}
+              </Link>
+              <div className="flex items-center justify-between py-2">
+                <span className="text-sm text-muted">Currency</span>
+                <CurrencySwitch />
+              </div>
+              {user ? (
+                <div className="py-2">
+                  <SignOutButton />
+                </div>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
+      </header>
+
+      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
+    </>
+  );
+}
