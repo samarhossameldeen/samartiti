@@ -19,7 +19,6 @@ export default async function TrudonPreview() {
   ];
 
   const ground = '#17100D';
-  const panel = '#1E1512';
   const cream = '#F3E9D9';
   const gold = '#E1AB61';
   const hair = 'rgba(225,171,97,0.26)';
@@ -51,7 +50,7 @@ export default async function TrudonPreview() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '34px 26px' }}>
           {pieces.slice(0, 6).map((p) => (
             <figure key={p.id} style={{ margin: 0 }}>
-              <div style={{ background: panel, padding: 12, border: `1px solid rgba(225,171,97,0.14)` }}>
+              <div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.imageUrl} alt={p.name} style={{ width: '100%', height: 330, objectFit: 'contain', display: 'block' }} />
               </div>
@@ -68,7 +67,7 @@ export default async function TrudonPreview() {
       {/* product page block: warm-lit image + short copy + full-width add bar + accordions */}
       <section style={{ margin: '40px 44px 70px', borderTop: `1px solid ${hair}`, paddingTop: 48 }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1.05fr 1fr', gap: 54 }}>
-          <div style={{ background: panel, padding: 18, border: `1px solid rgba(225,171,97,0.16)` }}>
+          <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={hero.imageUrl} alt={hero.name} style={{ width: '100%', height: 560, objectFit: 'contain', display: 'block' }} />
           </div>
