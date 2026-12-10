@@ -87,13 +87,14 @@ function Gallery({ pieces, hero }: { pieces: Piece[]; hero: Piece }) {
 /* ---------- B. Editorial: dark maroon, gold, oversized type, asymmetry ---------- */
 function Editorial({ pieces, hero }: { pieces: Piece[]; hero: Piece }) {
   const gold = '#E1AB61';
-  const maroon = '#2E0608';
+  const maroon = '#140204';
+  const card = '#1A0304';
   const display = 'Georgia, "Times New Roman", serif';
   return (
-    <div style={{ background: maroon, color: '#F3E4CE', minHeight: '100vh', fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif' }}>
+    <div style={{ background: maroon, color: '#F7F3EC', minHeight: '100vh', fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif' }}>
       <header style={{ padding: '22px 44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: `1px solid rgba(225,171,97,0.28)` }}>
         <div style={{ fontFamily: display, fontSize: 22, letterSpacing: '0.36em', color: gold }}>SAMAR TITI</div>
-        <nav style={{ display: 'flex', gap: 26, fontSize: 11, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(243,228,206,0.72)' }}>
+        <nav style={{ display: 'flex', gap: 26, fontSize: 11, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(247,243,236,0.74)' }}>
           {NAV.map((n) => <span key={n}>{n}</span>)}
         </nav>
         <div style={{ display: 'flex', gap: 18, fontSize: 11, letterSpacing: '0.2em', color: gold }}>
@@ -104,12 +105,12 @@ function Editorial({ pieces, hero }: { pieces: Piece[]; hero: Piece }) {
       <section style={{ padding: '56px 44px 24px', display: 'grid', gridTemplateColumns: '1.35fr 1fr', gap: 40, alignItems: 'end' }}>
         <div>
           <p style={{ fontSize: 11, letterSpacing: '0.4em', textTransform: 'uppercase', color: gold, margin: 0 }}>Egypt, in objects</p>
-          <h1 style={{ fontFamily: display, fontSize: 88, lineHeight: 0.94, margin: '22px 0 0', color: '#FBEFD9' }}>
+          <h1 style={{ fontFamily: display, fontSize: 88, lineHeight: 0.94, margin: '22px 0 0', color: '#FFFFFF' }}>
             The<br /><span style={{ color: gold }}>afterlife</span><br />of things
           </h1>
         </div>
         <div style={{ borderLeft: `1px solid rgba(225,171,97,0.28)`, paddingLeft: 28 }}>
-          <p style={{ fontSize: 14, lineHeight: 1.9, color: 'rgba(243,228,206,0.7)', margin: 0 }}>
+          <p style={{ fontSize: 14, lineHeight: 1.9, color: 'rgba(247,243,236,0.74)', margin: 0 }}>
             Hand-finished pieces from Cairo, shipped worldwide. Each object is chosen one at a time, never in bulk.
           </p>
           <p style={{ marginTop: 24, fontSize: 12, letterSpacing: '0.28em', textTransform: 'uppercase', color: gold }}>Enter the collection →</p>
@@ -119,12 +120,12 @@ function Editorial({ pieces, hero }: { pieces: Piece[]; hero: Piece }) {
       <section style={{ padding: '30px 44px 40px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 2, background: 'rgba(225,171,97,0.22)' }}>
           {pieces.slice(0, 8).map((p) => (
-            <div key={p.id} style={{ background: maroon, padding: '22px 18px 20px' }}>
+            <div key={p.id} style={{ background: card, padding: '22px 18px 20px' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.imageUrl} alt={p.name} style={{ width: '100%', height: 240, objectFit: 'contain', display: 'block' }} />
               <div style={{ marginTop: 16, borderTop: `1px solid rgba(225,171,97,0.22)`, paddingTop: 12 }}>
                 <p style={{ margin: 0, fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: gold }}>{p.name}</p>
-                <p style={{ margin: '6px 0 0', fontSize: 12, color: 'rgba(243,228,206,0.55)' }}>{formatEGP(p.priceEGP)}</p>
+                <p style={{ margin: '6px 0 0', fontSize: 12, color: 'rgba(247,243,236,0.6)' }}>{formatEGP(p.priceEGP)}</p>
               </div>
             </div>
           ))}
@@ -138,8 +139,8 @@ function Editorial({ pieces, hero }: { pieces: Piece[]; hero: Piece }) {
         </div>
         <div style={{ alignSelf: 'center' }}>
           <p style={{ fontSize: 11, letterSpacing: '0.36em', textTransform: 'uppercase', color: gold, margin: 0 }}>{hero.category}</p>
-          <h2 style={{ fontFamily: display, fontSize: 52, lineHeight: 1.02, margin: '18px 0 20px', color: '#FBEFD9' }}>{hero.name}</h2>
-          <p style={{ fontSize: 15, lineHeight: 1.9, color: 'rgba(243,228,206,0.7)', maxWidth: 430 }}>{hero.description}</p>
+          <h2 style={{ fontFamily: display, fontSize: 52, lineHeight: 1.02, margin: '18px 0 20px', color: '#FFFFFF' }}>{hero.name}</h2>
+          <p style={{ fontSize: 15, lineHeight: 1.9, color: 'rgba(247,243,236,0.74)', maxWidth: 430 }}>{hero.description}</p>
           <p style={{ fontFamily: display, fontSize: 30, color: gold, margin: '26px 0 30px' }}>{formatEGP(hero.priceEGP)}</p>
           <div style={{ display: 'inline-block', background: gold, color: '#2E0608', padding: '16px 40px', fontSize: 12, letterSpacing: '0.24em', textTransform: 'uppercase', fontWeight: 600 }}>Add to bag</div>
         </div>
