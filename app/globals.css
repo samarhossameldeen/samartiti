@@ -7,6 +7,8 @@
   --color-ink-soft: #130304;
   --color-ink-line: #1c0506;
   --color-gold: #c98f4b;
+  --color-yellow: #dcbb5c;
+  --color-yellow-soft: #ecd07a;
   --color-gold-soft: #e1ab61;
   --color-gold-deep: #a9752f;
   --color-maroon: #240607;
@@ -16,7 +18,7 @@
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-cinzel);
+  --font-display: var(--font-garamond), var(--font-sans), serif;
 }
 
 :root {
@@ -43,7 +45,7 @@ h1,
 h2,
 h3,
 .font-display {
-  font-family: var(--font-display), var(--font-sans), serif;
+  font-family: var(--font-garamond), var(--font-sans), serif;
   letter-spacing: 0.01em;
 }
 
@@ -71,8 +73,8 @@ h3,
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: var(--color-gold);
-  color: #1b1410;
+  background-color: var(--color-yellow);
+  color: #1a1206;
   font-weight: 600;
   border-radius: 999px;
   padding: 0.75rem 1.5rem;
@@ -80,7 +82,7 @@ h3,
 }
 
 .btn-gold:hover {
-  background-color: var(--color-gold-soft);
+  background-color: var(--color-yellow-soft);
 }
 
 .btn-maroon {

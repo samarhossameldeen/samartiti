@@ -13,7 +13,7 @@ export default async function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">
-            <Image src="/logo-badge-96.png" alt={settings.brandName} width={40} height={40} unoptimized className="h-10 w-10" />
+            <Image src="/logo-mark-96.png" alt={settings.brandName} width={40} height={40} unoptimized className="h-10 w-10 rounded-[0.5rem]" />
             <span className="font-display tracking-[0.22em] text-gold">{settings.brandName}</span>
           </div>
           <p className="mt-3 text-sm text-muted">{settings.brandLine}</p>
@@ -22,7 +22,10 @@ export default async function SiteFooter() {
         <div>
           <h3 className="mb-3 text-sm uppercase tracking-widest text-gold">Shop</h3>
           <ul className="space-y-2 text-sm text-muted">
-            {categories.map((category) => (
+            <li>
+              <Link href="/products" className="hover:text-sand">Collection</Link>
+            </li>
+            {categories.slice(0, 3).map((category) => (
               <li key={category.slug}>
                 <Link href={`/products/${category.slug}`} className="hover:text-sand">
                   {category.name}
@@ -33,25 +36,25 @@ export default async function SiteFooter() {
         </div>
 
         <div>
-          <h3 className="mb-3 text-sm uppercase tracking-widest text-gold">Help</h3>
+          <h3 className="mb-3 text-sm uppercase tracking-widest text-gold">House</h3>
           <ul className="space-y-2 text-sm text-muted">
             <li>
-              <Link href="/contact" className="hover:text-sand">Contact us</Link>
+              <Link href="/our-story" className="hover:text-sand">Our story</Link>
+            </li>
+            <li>
+              <Link href="/contact" className="hover:text-sand">Contact</Link>
+            </li>
+            <li>
+              <Link href="/shipping" className="hover:text-sand">Shipping</Link>
+            </li>
+            <li>
+              <Link href="/refund-policy" className="hover:text-sand">Returns</Link>
             </li>
             <li>
               <Link href="/signin" className="hover:text-sand">Sign in</Link>
             </li>
             <li>
               <Link href="/signup" className="hover:text-sand">Create account</Link>
-            </li>
-            <li>
-              <Link href="/shipping" className="hover:text-sand">Shipping and delivery</Link>
-            </li>
-            <li>
-              <Link href="/refund-policy" className="hover:text-sand">Refunds and returns</Link>
-            </li>
-            <li>
-              <Link href="/terms" className="hover:text-sand">Terms and conditions</Link>
             </li>
           </ul>
         </div>
@@ -69,13 +72,21 @@ export default async function SiteFooter() {
                 <a href={handleUrl} target="_blank" rel="noreferrer" className="hover:text-sand">X / {handle}</a>
               </li>
             ) : null}
+            <li>
+              <Link href="/contact" className="hover:text-sand">Contact form</Link>
+            </li>
             <li>Cairo, Egypt</li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-ink-line px-4 py-5 text-center text-xs text-muted">
-        © {new Date().getFullYear()} {settings.brandName}. All rights reserved.
+        <p>© {new Date().getFullYear()} {settings.brandName}</p>
+        <p className="mt-2 flex items-center justify-center gap-2">
+          <Link href="/privacy" className="hover:text-sand">Privacy</Link>
+          <span aria-hidden>·</span>
+          <Link href="/terms" className="hover:text-sand">Terms</Link>
+        </p>
       </div>
     </footer>
   );

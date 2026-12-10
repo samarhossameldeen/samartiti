@@ -25,7 +25,7 @@ export default function SiteHeader({ user, brandName, categories }: Props) {
       <header className="sticky top-0 z-40 border-b border-ink-line bg-ink/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/logo-badge-96.png" alt={brandName} width={44} height={44} priority unoptimized className="h-11 w-11" />
+            <Image src="/logo-mark-96.png" alt={brandName} width={44} height={44} priority unoptimized className="h-11 w-11 rounded-[0.55rem]" />
             <span className="hidden font-display text-lg tracking-[0.22em] text-gold sm:inline">{brandName}</span>
           </Link>
 

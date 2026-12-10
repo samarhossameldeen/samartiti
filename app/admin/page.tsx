@@ -22,7 +22,7 @@ import {
 export const metadata: Metadata = { title: 'Store dashboard' };
 export const dynamic = 'force-dynamic';
 
-const TABS = ['products', 'categories', 'settings', 'orders', 'messages', 'media', 'resets'] as const;
+const TABS = ['products', 'categories', 'settings', 'orders', 'subscribers', 'messages', 'media', 'resets'] as const;
 type Tab = (typeof TABS)[number];
 
 export default async function AdminPage({
@@ -34,13 +34,14 @@ export default async function AdminPage({
   const params = await searchParams;
   const tab: Tab = (TABS as readonly string[]).includes(params.tab ?? '') ? (params.tab as Tab) : 'products';
 
-  const [categories, settings, products, orders, messages, files, resets] = await Promise.all([
+  const [categories, settings, subscribers, products, orders, messages, files, resets] = await Promise.all([
     listCategoryRows(),
     getSettings(),
+    prisma.subscriber.findMany({ orderBy: { createdAt: 'desc' } }),
     prisma.product.findMany({ orderBy: { id: 'desc' } }),
     prisma.order.findMany({ orderBy: { createdAt: 'desc' }, include: { items: true }, take: 50 }),
     prisma.contactMessage.findMany({ orderBy: { createdAt: 'desc' }, take: 50 }),
-    readdir(path.join(process.cwd(), 'public', 'uploads')).catch(() => [] as string[]),
+    readdir(path.join(process.cwd(), 'uploads')).catch(() => [] as string[]),
     prisma.passwordResetToken.findMany({
       where: { usedAt: null, expiresAt: { gt: new Date() } },
       orderBy: { createdAt: 'desc' },
@@ -230,6 +231,25 @@ export default async function AdminPage({
                   <li key={item.id}>{item.quantity} × {item.name}</li>
                 ))}
               </ul>
+            </div>
+          ))}
+        </section>
+      ) : null}
+
+      {tab === 'subscribers' ? (
+        <section className="mt-8 space-y-3">
+          <div className="card p-5">
+            <h2 className="font-display text-lg text-gold">Subscribers</h2>
+            <p className="mt-2 text-xs text-muted">
+              Everyone who pressed &quot;Join the list&quot; on the home page. {subscribers.length} so far. Email is not
+              connected yet, so copy an address to write to someone yourself.
+            </p>
+          </div>
+          {subscribers.length === 0 ? <p className="text-sm text-muted">Nobody on the list yet.</p> : null}
+          {subscribers.map((subscriber) => (
+            <div key={subscriber.id} className="card flex flex-wrap items-center justify-between gap-3 p-4 text-sm">
+              <span className="text-sand">{subscriber.email}</span>
+              <span className="text-xs text-muted">Joined {formatDate(subscriber.createdAt)}</span>
             </div>
           ))}
         </section>
