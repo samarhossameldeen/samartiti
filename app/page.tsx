@@ -40,7 +40,7 @@ export default async function HomePage() {
 
           <div className="card relative flex aspect-4/5 w-full flex-col items-center justify-center gap-6 p-8 text-center">
             <Image
-              src="/logo-arch-480.png"
+              src="/logo-hero.png"
               alt="SAMARTITI"
               width={480}
               height={480}
