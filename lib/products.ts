@@ -14,25 +14,13 @@ export async function listCategories() {
   return rows.map((row) => ({ name: row.name, slug: row.slug, count: map.get(row.name) ?? 0 }));
 }
 
-export async function featuredProducts(limit = 4) {
-  // One piece per category first, so the home row is not all from one category.
-  const pool = await prisma.product.findMany({
-    where: { active: true },
+export async function firstPieces(limit = 4) {
+  // The home row shows the statues only, so it never mixes categories.
+  return prisma.product.findMany({
+    where: { active: true, category: 'Statues & Figures' },
     orderBy: [{ featured: 'desc' }, { id: 'asc' }],
+    take: limit,
   });
-  const seen = new Set<string>();
-  const picked: typeof pool = [];
-  for (const product of pool) {
-    if (picked.length >= limit) break;
-    if (seen.has(product.category)) continue;
-    seen.add(product.category);
-    picked.push(product);
-  }
-  for (const product of pool) {
-    if (picked.length >= limit) break;
-    if (!picked.includes(product)) picked.push(product);
-  }
-  return picked;
 }
 
 export async function productBySlug(slug: string) {

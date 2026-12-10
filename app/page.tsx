@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
-import { featuredProducts, listCategories } from '@/lib/products';
+import { firstPieces, listCategories } from '@/lib/products';
 import { getSettings } from '@/lib/settings';
 import { joinTheList } from './subscribe-action';
 
@@ -11,7 +11,7 @@ export default async function HomePage({
   searchParams: Promise<{ list?: string }>;
 }) {
   const [featured, categories, settings, params] = await Promise.all([
-    featuredProducts(4),
+    firstPieces(4),
     listCategories().then((rows) => rows.filter((row) => row.count > 0)),
     getSettings(),
     searchParams,

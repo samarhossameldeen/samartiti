@@ -7,6 +7,7 @@ const SLUGS: Record<string, string> = {
   'Statues & Figures': 'statues-and-figures',
   Papyrus: 'papyrus',
   Jewellery: 'jewellery',
+  'Jewellery & Accessories': 'jewellery-accessories',
   'Home & Décor': 'home-and-decor',
   Textiles: 'textiles',
   Clothing: 'clothing',
