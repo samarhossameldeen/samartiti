@@ -77,6 +77,9 @@ export default async function AdminPage({
         <section className="mt-8 space-y-8">
           <div className="card p-5">
             <h2 className="font-display text-lg text-gold">Add a piece</h2>
+            <p className="mt-2 text-xs text-muted">
+              Prices are placeholders until you set them. Everything here is yours to edit at any time.
+            </p>
             <form action={saveProduct} className="mt-4 grid gap-4 md:grid-cols-2">
               <div>
                 <label className="label" htmlFor="new-name">Name</label>
