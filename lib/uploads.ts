@@ -2,7 +2,9 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const UPLOAD_DIR = path.join(process.cwd(), 'public', 'uploads');
+// Outside public/ on purpose: files added after the build are not picked up by the
+// static file map, so they are served by app/uploads/[...file]/route.ts instead.
+export const UPLOAD_DIR = path.join(process.cwd(), 'uploads');
 const MAX_BYTES = 6 * 1024 * 1024;
 const ALLOWED = new Map([
   ['image/jpeg', '.jpg'],

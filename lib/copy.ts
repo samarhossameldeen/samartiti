@@ -64,7 +64,7 @@ export const copy = {
     helpColumn: 'Help',
     contactColumn: 'Contact',
     help: ['Contact', 'Shipping', 'Returns', 'Terms'],
-    contact: ['samartety1@gmail.com', 'X @samartitieg', 'Cairo, Egypt'],
+    contact: ['X @samartitieg', 'Cairo, Egypt'],
     copyright: '© 2026 SAMARTITI',
   },
 } as const;

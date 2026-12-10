@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import ProductCard from '@/components/ProductCard';
 import { listCategories, listProducts } from '@/lib/products';
-import { categorySlug } from '@/lib/categories';
 
 export const metadata: Metadata = {
   title: 'All pieces',
@@ -21,8 +20,8 @@ export default async function ProductsPage() {
         <span className="rounded-full border border-gold bg-gold/10 px-4 py-2 text-sm text-gold">All</span>
         {categories.map((category) => (
           <Link
-            key={category.name}
-            href={`/products/${categorySlug(category.name)}`}
+            key={category.slug}
+            href={`/products/${category.slug}`}
             className="rounded-full border border-ink-line px-4 py-2 text-sm text-sand/80 hover:border-gold hover:text-gold"
           >
             {category.name}

@@ -229,7 +229,45 @@ const products = [
   }
 ];
 
+const categories: { name: string; slug: string; position: number }[] = [
+  { name: 'Statues & Figures', slug: 'statues-and-figures', position: 0 },
+  { name: 'Papyrus', slug: 'papyrus', position: 1 },
+  { name: 'Jewellery', slug: 'jewellery', position: 2 },
+  { name: 'Home & Décor', slug: 'home-and-decor', position: 3 },
+  { name: 'Textiles', slug: 'textiles', position: 4 },
+  { name: 'Clothing', slug: 'clothing', position: 5 },
+  { name: 'Bags', slug: 'bags', position: 6 },
+  { name: 'Macramé', slug: 'macrame', position: 7 },
+];
+
+const settings: { key: string; value: string }[] = [
+  { key: 'brandName', value: 'SAMARTITI' },
+  { key: 'brandLine', value: 'Egyptian pieces, made in Egypt. Shipped from Cairo.' },
+  { key: 'footerEmail', value: process.env.SITE_EMAIL ?? '' },
+  { key: 'xHandle', value: '@samartitieg' },
+  { key: 'shipsLine', value: 'Ships from Cairo' },
+  { key: 'questionsLine', value: 'Questions welcome' },
+];
+
 async function main() {
+  for (const category of categories) {
+    await prisma.category.upsert({
+      where: { name: category.name },
+      update: {},
+      create: { ...category },
+    });
+  }
+  console.log(`seeded ${categories.length} categories`);
+
+  for (const setting of settings) {
+    await prisma.setting.upsert({
+      where: { key: setting.key },
+      update: {},
+      create: { ...setting },
+    });
+  }
+  console.log(`seeded ${settings.length} settings`);
+
   for (const product of products) {
     await prisma.product.upsert({
       where: { slug: product.slug },

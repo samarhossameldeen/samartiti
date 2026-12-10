@@ -49,3 +49,4 @@ public/vercel.svg
 /prisma/dev.db-journal
 /public/uploads/*
 !/public/uploads/.gitkeep
+/uploads/*

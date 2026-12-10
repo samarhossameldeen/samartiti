@@ -8,7 +8,7 @@ import { formatEGP } from '@/lib/money';
 import { copy } from '@/lib/copy';
 import Price from '@/components/Price';
 import { productBySlug, productsByCategory } from '@/lib/products';
-import { categorySlug } from '@/lib/categories';
+import { categoryByName } from '@/lib/categories';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await productBySlug(slug);
   if (!product) return { title: 'Piece not found' };
-  return { title: product.name, description: copy.taglines[product.slug] ?? copy.product.taglineFallback };
+  return { title: product.name, description: product.description || copy.product.taglineFallback };
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -24,11 +24,14 @@ export default async function ProductPage({ params }: Props) {
   const product = await productBySlug(slug);
   if (!product || !product.active) notFound();
 
-  const related = (await productsByCategory(product.category)).filter((item) => item.id !== product.id).slice(0, 3);
+  const [related, category] = await Promise.all([
+    productsByCategory(product.category).then((items) => items.filter((item) => item.id !== product.id).slice(0, 3)),
+    categoryByName(product.category),
+  ]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <Link href={`/products/${categorySlug(product.category)}`} className="text-sm text-muted hover:text-gold">
+      <Link href={category ? `/products/${category.slug}` : '/products'} className="text-sm text-muted hover:text-gold">
         ← {product.category}
       </Link>
 
@@ -48,7 +51,7 @@ export default async function ProductPage({ params }: Props) {
           <p className="text-xs uppercase tracking-[0.3em] text-gold">{product.category}</p>
           <h1 className="mt-3 font-display text-3xl text-sand">{product.name}</h1>
           <p className="mt-4 text-2xl text-gold"><Price egp={product.priceEGP} /></p>
-          <p className="mt-5 leading-relaxed text-muted">{copy.taglines[product.slug] ?? copy.product.taglineFallback}</p>
+          <p className="mt-5 leading-relaxed text-muted">{product.description || copy.product.taglineFallback}</p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <AddToCart

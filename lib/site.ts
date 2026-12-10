@@ -1,6 +1,6 @@
 export const site = {
   name: 'SAMARTITI',
-  email: process.env.SITE_EMAIL ?? 'samartety1@gmail.com',
+  email: process.env.SITE_EMAIL ?? '',
   // Set these two in the environment before launch. They are required for the
   // payment provider's approval, and they are left empty rather than invented.
   phone: process.env.SITE_PHONE ?? '',

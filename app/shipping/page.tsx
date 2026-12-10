@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { site } from '@/lib/site';
+import { getSettings } from '@/lib/settings';
 
 export const metadata: Metadata = { title: 'Shipping and delivery' };
 
-export default function ShippingPage() {
+export default async function ShippingPage() {
+  const settings = await getSettings();
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
       <h1 className="font-display text-3xl text-sand">Shipping and delivery</h1>
@@ -62,7 +65,7 @@ export default function ShippingPage() {
         <section>
           <h2 className="font-display text-lg text-gold">Questions</h2>
           <p className="mt-2">
-            Write to <a href={`mailto:${site.email}`} className="text-sand underline">{site.email}</a> with your
+            Write to us through the <Link href="/contact" className="text-sand underline">contact page</Link> with your
             destination country and the piece you want, and we will confirm the shipping before you order.
           </p>
         </section>

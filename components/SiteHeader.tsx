@@ -5,14 +5,17 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { Menu, ShoppingBag, X } from 'lucide-react';
 import { useCart } from '@/lib/cart';
-import { CATEGORY_ORDER, categorySlug } from '@/lib/categories';
 import CartDrawer from './CartDrawer';
 import CurrencySwitch from './CurrencySwitch';
 import SignOutButton from './SignOutButton';
 
-type Props = { user: { name: string | null; role: string } | null };
+type Props = {
+  user: { name: string | null; role: string } | null;
+  brandName: string;
+  categories: { name: string; slug: string }[];
+};
 
-export default function SiteHeader({ user }: Props) {
+export default function SiteHeader({ user, brandName, categories }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const { count, ready } = useCart();
@@ -22,8 +25,8 @@ export default function SiteHeader({ user }: Props) {
       <header className="sticky top-0 z-40 border-b border-ink-line bg-ink/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/logo-badge-96.png" alt="SAMARTITI" width={44} height={44} priority unoptimized className="h-11 w-11" />
-            <span className="hidden font-display text-lg tracking-[0.22em] text-gold sm:inline">SAMARTITI</span>
+            <Image src="/logo-badge-96.png" alt={brandName} width={44} height={44} priority unoptimized className="h-11 w-11" />
+            <span className="hidden font-display text-lg tracking-[0.22em] text-gold sm:inline">{brandName}</span>
           </Link>
 
           <div className="flex items-center gap-2">
@@ -82,13 +85,13 @@ export default function SiteHeader({ user }: Props) {
             <Link href="/products" className="text-[11px] uppercase tracking-[0.18em] text-sand/70 hover:text-gold">
               All pieces
             </Link>
-            {CATEGORY_ORDER.map((category) => (
+            {categories.map((category) => (
               <Link
-                key={category}
-                href={`/products/${categorySlug(category)}`}
+                key={category.slug}
+                href={`/products/${category.slug}`}
                 className="text-[11px] uppercase tracking-[0.18em] text-sand/70 hover:text-gold"
               >
-                {category}
+                {category.name}
               </Link>
             ))}
             <Link href="/contact" className="text-[11px] uppercase tracking-[0.18em] text-sand/70 hover:text-gold">
@@ -103,14 +106,14 @@ export default function SiteHeader({ user }: Props) {
               <Link href="/products" className="py-2 text-sand/90" onClick={() => setMenuOpen(false)}>
                 All pieces
               </Link>
-              {CATEGORY_ORDER.map((category) => (
+              {categories.map((category) => (
                 <Link
-                  key={category}
-                  href={`/products/${categorySlug(category)}`}
+                  key={category.slug}
+                  href={`/products/${category.slug}`}
                   className="py-2 text-sand/90"
                   onClick={() => setMenuOpen(false)}
                 >
-                  {category}
+                  {category.name}
                 </Link>
               ))}
               <Link href="/contact" className="py-2 text-sand/90" onClick={() => setMenuOpen(false)}>

@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { site } from '@/lib/site';
+import { getSettings } from '@/lib/settings';
 
 export const metadata: Metadata = { title: 'Terms and conditions' };
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const settings = await getSettings();
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
       <h1 className="font-display text-3xl text-sand">Terms and conditions</h1>
@@ -14,9 +16,9 @@ export default function TermsPage() {
         <section>
           <h2 className="font-display text-lg text-gold">Who we are</h2>
           <p className="mt-2">
-            {site.name} is an online shop based in {site.city}, {site.country}, selling Egyptian artifacts,
-            statues, jewellery and souvenirs. You can reach us at{' '}
-            <a href={`mailto:${site.email}`} className="text-sand underline">{site.email}</a>.
+            {settings.brandName} is an online shop based in {site.city}, {site.country}, selling Egyptian artifacts,
+            statues, jewellery and souvenirs. You can reach us through the{' '}
+            <Link href="/contact" className="text-sand underline">contact page</Link>.
           </p>
         </section>
 
@@ -67,7 +69,7 @@ export default function TermsPage() {
           <h2 className="font-display text-lg text-gold">Using the site</h2>
           <p className="mt-2">
             You agree not to misuse the site, attempt to access accounts that are not yours, or interfere with
-            its normal operation. All text, photographs and designs on the site belong to {site.name} and may
+            its normal operation. All text, photographs and designs on the site belong to {settings.brandName} and may
             not be reused without our written permission.
           </p>
         </section>

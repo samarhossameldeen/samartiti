@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { site } from '@/lib/site';
+import { getSettings } from '@/lib/settings';
 import { sendMessage } from './actions';
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export default async function ContactPage({
 }: {
   searchParams: Promise<{ sent?: string; error?: string }>;
 }) {
+  const settings = await getSettings();
   const { sent, error } = await searchParams;
 
   return (
@@ -57,10 +59,12 @@ export default async function ContactPage({
           <div className="card p-6">
             <h2 className="font-display text-lg text-gold">Reach us directly</h2>
             <ul className="mt-4 space-y-3 text-sm text-muted">
-              <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-4 w-4 text-gold" />
-                <a href={`mailto:${site.email}`} className="hover:text-sand">{site.email}</a>
-              </li>
+              {settings.footerEmail ? (
+                <li className="flex items-start gap-3">
+                  <Mail className="mt-0.5 h-4 w-4 text-gold" />
+                  <a href={`mailto:${settings.footerEmail}`} className="hover:text-sand">{settings.footerEmail}</a>
+                </li>
+              ) : null}
               {site.phone ? (
                 <li className="flex items-start gap-3">
                   <Phone className="mt-0.5 h-4 w-4 text-gold" />

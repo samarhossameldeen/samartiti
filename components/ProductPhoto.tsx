@@ -17,6 +17,10 @@ type Props = {
  * owner's own photo of that piece.
  */
 export default function ProductPhoto({ src, alt, className = '', sizes, fill, width, height, priority }: Props) {
+  // Photos the owner uploads are served as they are: the image optimiser in this
+  // build rejects files that arrive after the build, and her photos stay sharpest
+  // untouched anyway.
+  const direct = typeof src === 'string' && src.startsWith('/uploads/');
   if (!src) {
     return (
       <div
@@ -30,8 +34,8 @@ export default function ProductPhoto({ src, alt, className = '', sizes, fill, wi
   }
 
   if (fill) {
-    return <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={className} />;
+    return <Image src={src} alt={alt} fill sizes={sizes} priority={priority} unoptimized={direct} className={className} />;
   }
 
-  return <Image src={src} alt={alt} width={width ?? 80} height={height ?? 80} className={className} />;
+  return <Image src={src} alt={alt} width={width ?? 80} height={height ?? 80} unoptimized={direct} className={className} />;
 }

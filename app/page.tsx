@@ -3,11 +3,11 @@ import Image from 'next/image';
 import { ArrowRight, Package, Mail } from 'lucide-react';
 import ProductCard from '@/components/ProductCard';
 import { featuredProducts, listCategories } from '@/lib/products';
-import { categorySlug } from '@/lib/categories';
 import { copy } from '@/lib/copy';
+import { getSettings } from '@/lib/settings';
 
 export default async function HomePage() {
-  const [featured, categories] = await Promise.all([featuredProducts(4), listCategories()]);
+  const [featured, categories, settings] = await Promise.all([featuredProducts(4), listCategories(), getSettings()]);
 
   return (
     <div>
@@ -30,10 +30,10 @@ export default async function HomePage() {
             </div>
             <ul className="mt-10 flex flex-wrap gap-6 text-sm text-muted">
               <li className="flex items-center gap-2">
-                <Package className="h-4 w-4 text-gold" /> Ships from Cairo
+                <Package className="h-4 w-4 text-gold" /> {settings.shipsLine}
               </li>
               <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-gold" /> Questions welcome
+                <Mail className="h-4 w-4 text-gold" /> {settings.questionsLine}
               </li>
             </ul>
           </div>
@@ -41,7 +41,7 @@ export default async function HomePage() {
           <div className="card relative flex w-full flex-col items-center justify-center gap-5 p-5 text-center">
             <Image
               src="/logo-hero.png"
-              alt="SAMARTITI"
+              alt={settings.brandName}
               width={512}
               height={512}
               priority
@@ -49,8 +49,8 @@ export default async function HomePage() {
               className="w-full max-w-[520px]"
             />
             <div>
-              <p className="font-display text-2xl tracking-[0.28em] text-gold">SAMARTITI</p>
-              <p className="mt-3 text-sm text-muted">{copy.footer.tagline}</p>
+              <p className="font-display text-2xl tracking-[0.28em] text-gold">{settings.brandName}</p>
+              <p className="mt-3 text-sm text-muted">{settings.brandLine}</p>
             </div>
           </div>
         </div>
@@ -76,8 +76,8 @@ export default async function HomePage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {categories.map((category) => (
               <Link
-                key={category.name}
-                href={`/products/${categorySlug(category.name)}`}
+                key={category.slug}
+                href={`/products/${category.slug}`}
                 className="card px-5 py-6 transition-colors hover:border-gold/60"
               >
                 <p className="font-display text-lg text-gold">{category.name}</p>

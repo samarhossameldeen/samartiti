@@ -3,27 +3,24 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ProductCard from '@/components/ProductCard';
 import { productsByCategory } from '@/lib/products';
-import { CATEGORY_ORDER, categorySlug } from '@/lib/categories';
+import { categoryBySlug } from '@/lib/categories';
 
 type Props = { params: Promise<{ category: string }> };
 
-function resolveCategory(slug: string): string | undefined {
-  return CATEGORY_ORDER.find((category) => categorySlug(category) === slug.toLowerCase());
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
-  const name = resolveCategory(category);
+  const row = await categoryBySlug(category);
   return {
-    title: name ?? 'Category',
-    description: name ? `${name} from SAMARTITI, shipped from Egypt.` : undefined,
+    title: row?.name ?? 'Category',
+    description: row ? `${row.name} from SAMARTITI, shipped from Egypt.` : undefined,
   };
 }
 
 export default async function CategoryPage({ params }: Props) {
   const { category } = await params;
-  const name = resolveCategory(category);
-  if (!name) notFound();
+  const row = await categoryBySlug(category);
+  if (!row) notFound();
+  const name = row.name;
 
   const products = await productsByCategory(name);
 

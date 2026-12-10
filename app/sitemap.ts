@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { prisma } from '@/lib/db';
-import { CATEGORY_ORDER, categorySlug } from '@/lib/categories';
+import { listCategoryRows } from '@/lib/categories';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXTAUTH_URL ?? 'http://localhost:3000';
@@ -11,8 +11,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(),
   }));
 
-  const categoryRoutes = CATEGORY_ORDER.map((category) => ({
-    url: `${base}/products/${categorySlug(category)}`,
+  const categoryRows = await listCategoryRows();
+  const categoryRoutes = categoryRows.map((category) => ({
+    url: `${base}/products/${category.slug}`,
     lastModified: new Date(),
   }));
 

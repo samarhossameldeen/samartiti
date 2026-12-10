@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { site } from '@/lib/site';
+import { getSettings } from '@/lib/settings';
 
 export const metadata: Metadata = { title: 'Refunds and returns' };
 
-export default function RefundPolicyPage() {
+export default async function RefundPolicyPage() {
+  const settings = await getSettings();
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
       <h1 className="font-display text-3xl text-sand">Refund and return policy</h1>
@@ -38,7 +41,7 @@ export default function RefundPolicyPage() {
         <section>
           <h2 className="font-display text-lg text-gold">How to start a return</h2>
           <p className="mt-2">
-            Email <a href={`mailto:${site.email}`} className="text-sand underline">{site.email}</a> with your
+            Message us through the <Link href="/contact" className="text-sand underline">contact page</Link> with your
             order number (it starts with SM-) and a photo of the piece. We reply with the return address in
             Egypt and the next steps. Please do not send anything back before we confirm.
           </p>

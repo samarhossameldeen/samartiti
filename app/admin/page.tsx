@@ -4,14 +4,25 @@ import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { prisma } from '@/lib/db';
 import { requireAdmin } from '@/lib/session';
-import { CATEGORY_ORDER } from '@/lib/categories';
+import { listCategoryRows } from '@/lib/categories';
+import { getSettings, SETTING_FIELDS } from '@/lib/settings';
 import { formatDate, formatEGP } from '@/lib/money';
-import { saveProduct, deleteProduct, uploadMedia, deleteMedia, setOrderStatus, markMessageHandled } from './actions';
+import {
+  saveProduct,
+  deleteProduct,
+  uploadMedia,
+  deleteMedia,
+  setOrderStatus,
+  markMessageHandled,
+  saveCategory,
+  moveCategory,
+  saveSettings,
+} from './actions';
 
 export const metadata: Metadata = { title: 'Store dashboard' };
 export const dynamic = 'force-dynamic';
 
-const TABS = ['products', 'orders', 'messages', 'media', 'resets'] as const;
+const TABS = ['products', 'categories', 'settings', 'orders', 'messages', 'media', 'resets'] as const;
 type Tab = (typeof TABS)[number];
 
 export default async function AdminPage({
@@ -23,7 +34,9 @@ export default async function AdminPage({
   const params = await searchParams;
   const tab: Tab = (TABS as readonly string[]).includes(params.tab ?? '') ? (params.tab as Tab) : 'products';
 
-  const [products, orders, messages, files, resets] = await Promise.all([
+  const [categories, settings, products, orders, messages, files, resets] = await Promise.all([
+    listCategoryRows(),
+    getSettings(),
     prisma.product.findMany({ orderBy: { id: 'desc' } }),
     prisma.order.findMany({ orderBy: { createdAt: 'desc' }, include: { items: true }, take: 50 }),
     prisma.contactMessage.findMany({ orderBy: { createdAt: 'desc' }, take: 50 }),
@@ -87,9 +100,9 @@ export default async function AdminPage({
               </div>
               <div>
                 <label className="label" htmlFor="new-category">Category</label>
-                <select id="new-category" name="category" required className="field" defaultValue="Antiques">
-                  {CATEGORY_ORDER.map((category) => (
-                    <option key={category} value={category}>{category}</option>
+                <select id="new-category" name="category" required className="field" defaultValue={categories[0]?.name}>
+                  {categories.map((category) => (
+                    <option key={category.id} value={category.name}>{category.name}</option>
                   ))}
                 </select>
               </div>
@@ -106,7 +119,7 @@ export default async function AdminPage({
                 <input id="new-image-url" name="imageUrl" className="field" placeholder="/uploads/my-photo.jpg" />
               </div>
               <div className="md:col-span-2">
-                <label className="label" htmlFor="new-description">Description</label>
+                <label className="label" htmlFor="new-description">Short caption</label>
                 <textarea id="new-description" name="description" rows={3} required className="field" />
               </div>
               <label className="flex items-center gap-2 text-sm text-muted">
@@ -143,8 +156,8 @@ export default async function AdminPage({
                   <div>
                     <label className="label">Category</label>
                     <select name="category" defaultValue={product.category} className="field">
-                      {CATEGORY_ORDER.map((category) => (
-                        <option key={category} value={category}>{category}</option>
+                      {categories.map((category) => (
+                        <option key={category.id} value={category.name}>{category.name}</option>
                       ))}
                     </select>
                   </div>
@@ -161,7 +174,7 @@ export default async function AdminPage({
                     <input name="imageUrl" defaultValue={product.imageUrl} className="field" />
                   </div>
                   <div className="md:col-span-2">
-                    <label className="label">Description</label>
+                    <label className="label">Short caption</label>
                     <textarea name="description" rows={3} defaultValue={product.description} className="field" />
                   </div>
                   <label className="flex items-center gap-2 text-sm text-muted">
@@ -273,6 +286,79 @@ export default async function AdminPage({
               </div>
             ))}
           </div>
+        </section>
+      ) : null}
+
+      {tab === 'categories' ? (
+        <section className="mt-8 space-y-4">
+          <div className="card p-5">
+            <h2 className="font-display text-lg text-gold">Categories</h2>
+            <p className="mt-2 text-xs text-muted">
+              Rename a category and every piece inside it moves with the new name. Use the arrows to change the
+              order they appear in the menu, the home page and the footer.
+            </p>
+          </div>
+          {categories.map((category, index) => (
+            <div key={category.id} className="card flex flex-wrap items-end justify-between gap-3 p-4">
+              <form action={saveCategory} className="flex flex-1 flex-wrap items-end gap-3">
+                <input type="hidden" name="id" value={category.id} />
+                <div className="min-w-[220px] flex-1">
+                  <label className="label" htmlFor={`category-name-${category.id}`}>Category name</label>
+                  <input
+                    id={`category-name-${category.id}`}
+                    name="name"
+                    defaultValue={category.name}
+                    required
+                    className="field"
+                  />
+                </div>
+                <button type="submit" className="btn-gold px-4 py-2 text-sm">Save name</button>
+              </form>
+              <div className="flex items-end gap-2">
+                <form action={moveCategory}>
+                  <input type="hidden" name="id" value={category.id} />
+                  <input type="hidden" name="direction" value="up" />
+                  <button type="submit" disabled={index === 0} className="btn-ghost px-3 py-2 text-sm disabled:opacity-40">
+                    Move up
+                  </button>
+                </form>
+                <form action={moveCategory}>
+                  <input type="hidden" name="id" value={category.id} />
+                  <input type="hidden" name="direction" value="down" />
+                  <button type="submit" disabled={index === categories.length - 1} className="btn-ghost px-3 py-2 text-sm disabled:opacity-40">
+                    Move down
+                  </button>
+                </form>
+              </div>
+            </div>
+          ))}
+        </section>
+      ) : null}
+
+      {tab === 'settings' ? (
+        <section className="mt-8">
+          <form action={saveSettings} className="card p-5">
+            <h2 className="font-display text-lg text-gold">Store settings</h2>
+            <p className="mt-2 text-xs text-muted">
+              These lines appear across the whole site: the header, the home page and the footer. Change one,
+              press save, and reload the site to see it.
+            </p>
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              {SETTING_FIELDS.map((field) => (
+                <div key={field.key} className={field.key === 'brandLine' ? 'md:col-span-2' : ''}>
+                  <label className="label" htmlFor={`setting-${field.key}`}>{field.label}</label>
+                  <input
+                    id={`setting-${field.key}`}
+                    name={field.key}
+                    defaultValue={settings[field.key]}
+                    className="field"
+                  />
+                  {field.hint ? <p className="mt-1 text-xs text-muted">{field.hint}</p> : null}
+                </div>
+              ))}
+            </div>
+            <button type="submit" className="btn-gold mt-6">Save settings</button>
+          </form>
         </section>
       ) : null}
 
