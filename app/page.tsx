@@ -42,11 +42,11 @@ export default async function HomePage() {
             <Image
               src="/logo-arch-480.png"
               alt="SAMARTITI"
-              width={240}
-              height={240}
+              width={480}
+              height={480}
               priority
               unoptimized
-              className="h-52 w-52"
+              className="h-72 w-72 sm:h-80 sm:w-80"
             />
             <div>
               <p className="font-display text-2xl tracking-[0.28em] text-gold">SAMARTITI</p>
