@@ -4,7 +4,7 @@ import ProductPhoto from '@/components/ProductPhoto';
 import { notFound } from 'next/navigation';
 import { Package, ShieldCheck } from 'lucide-react';
 import AddToCart from '@/components/AddToCart';
-import { formatEGP } from '@/lib/money';
+import { priceLabel } from '@/lib/money';
 import { copy } from '@/lib/copy';
 import Price from '@/components/Price';
 import { productBySlug, productsByCategory } from '@/lib/products';
@@ -95,7 +95,7 @@ export default async function ProductPage({ params }: Props) {
                 </div>
                 <div className="min-w-0">
                   <p className="truncate text-sm text-sand">{item.name}</p>
-                  <p className="mt-1 text-sm text-gold">{formatEGP(item.priceEGP)}</p>
+                  <p className="mt-1 text-sm text-gold">{priceLabel(item.priceEGP)}</p>
                 </div>
               </Link>
             ))}

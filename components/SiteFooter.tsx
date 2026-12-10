@@ -1,13 +1,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { listCategories } from '@/lib/products';
-import { getSettings, xLabel, xUrl } from '@/lib/settings';
+import { getSettings, handleLabel } from '@/lib/settings';
 
 export default async function SiteFooter() {
   const [settings, allCategories] = await Promise.all([getSettings(), listCategories()]);
   const categories = allCategories.filter((category) => category.count > 0);
-  const handle = xLabel(settings.xHandle);
-  const handleUrl = xUrl(settings.xHandle);
+  const handle = handleLabel(settings.instagramHandle);
 
   return (
     <footer className="mt-16 border-t border-ink-line bg-ink-soft">
@@ -68,9 +67,9 @@ export default async function SiteFooter() {
                 <a href={`mailto:${settings.footerEmail}`} className="hover:text-sand">{settings.footerEmail}</a>
               </li>
             ) : null}
-            {handle && handleUrl ? (
+            {handle ? (
               <li>
-                <a href={handleUrl} target="_blank" rel="noreferrer" className="hover:text-sand">X / {handle}</a>
+                <span>Instagram {handle}</span>
               </li>
             ) : null}
             <li>

@@ -7,7 +7,7 @@ import { copy } from '@/lib/copy';
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="card group overflow-hidden">
+    <article className="card group flex h-full flex-col overflow-hidden">
       <Link href={`/product/${product.slug}`} className="block">
         <div className="relative aspect-[4/5] overflow-hidden bg-ink">
           <ProductPhoto
@@ -19,14 +19,14 @@ export default function ProductCard({ product }: { product: Product }) {
           />
         </div>
       </Link>
-      <div className="space-y-2 p-4">
+      <div className="flex flex-1 flex-col gap-2 p-4">
         <p className="label-sm text-muted">{product.category}</p>
         <Link href={`/product/${product.slug}`} className="block font-display text-base text-sand hover:text-gold">
           {product.name}
         </Link>
         <p className="text-sm text-muted">{product.description || copy.product.taglineFallback}</p>
-        <div className="flex items-center justify-between pt-1">
-          <Price egp={product.priceEGP} className="text-gold" />
+        <div className="mt-auto pt-3">
+          <Price egp={product.priceEGP} className="text-sm text-gold" />
           <AddToCart
             product={{
               id: product.id,
@@ -35,6 +35,7 @@ export default function ProductCard({ product }: { product: Product }) {
               priceEGP: product.priceEGP,
               imageUrl: product.imageUrl,
             }}
+            className="btn-gold mt-3 w-full justify-center"
           />
         </div>
       </div>

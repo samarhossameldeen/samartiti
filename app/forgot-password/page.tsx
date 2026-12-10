@@ -16,8 +16,7 @@ export default async function ForgotPasswordPage({
       <h1 className="font-display text-sand">Reset password</h1>
       {sent ? (
         <p className="mt-4 alert-ok px-4 py-3 text-sm">
-          If that email has an account, a reset link is waiting for you. We send it by hand at the moment,
-          usually within one working day.
+          If that email has an account, a reset link is on its way. We send these by hand at the moment.
         </p>
       ) : (
         <p className="mt-2 text-sm text-muted">Enter the email on your account and we will send a reset link.</p>

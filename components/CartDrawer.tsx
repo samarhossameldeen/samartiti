@@ -40,7 +40,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
                   />
                   <div className="flex-1">
                     <p className="text-sm text-sand">{line.name}</p>
-                    <p className="text-sm text-gold">{formatMoney(line.priceEGP, currency, rates)}</p>
+                    <p className="text-sm text-gold">{line.priceEGP > 0 ? formatMoney(line.priceEGP, currency, rates) : 'Price at opening'}</p>
                     <div className="mt-2 flex items-center gap-2">
                       <button
                         type="button"
@@ -77,7 +77,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
         <div className="border-t border-ink-line px-5 py-4">
           <div className="mb-3 flex items-center justify-between text-sm">
             <span className="text-muted">Subtotal</span>
-            <span className="text-gold">{formatMoney(subtotal, currency, rates)}</span>
+            <span className="text-gold">{subtotal > 0 ? formatMoney(subtotal, currency, rates) : 'Price at opening'}</span>
           </div>
           <Link
             href="/checkout"

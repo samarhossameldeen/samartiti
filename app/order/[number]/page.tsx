@@ -25,7 +25,7 @@ export default async function OrderPage({ params }: { params: Promise<{ number: 
         <h2 className="font-display text-gold">What happens next</h2>
         <p className="mt-2 text-sm text-muted">
           Online card payment is not connected yet, so nothing has been charged. We will email a secure
-          payment link to {order.customerEmail} within one working day, then ship to:
+          payment link to {order.customerEmail}, then ship to:
         </p>
         <p className="mt-3 text-sm text-sand">
           {order.address}, {order.city}, {order.country}

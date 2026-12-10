@@ -6,6 +6,10 @@ export function formatEGP(value: number): string {
   }).format(value);
 }
 
+export function priceLabel(value: number): string {
+  return value > 0 ? formatEGP(value) : 'Price at opening';
+}
+
 export function formatDate(value: Date): string {
   return new Intl.DateTimeFormat('en-GB', {
     day: '2-digit',

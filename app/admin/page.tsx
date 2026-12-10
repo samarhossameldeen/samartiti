@@ -6,7 +6,7 @@ import { prisma } from '@/lib/db';
 import { requireAdmin } from '@/lib/session';
 import { listCategoryRows } from '@/lib/categories';
 import { getSettings, SETTING_FIELDS } from '@/lib/settings';
-import { formatDate, formatEGP } from '@/lib/money';
+import { formatDate, formatEGP, priceLabel } from '@/lib/money';
 import {
   saveProduct,
   deleteProduct,
@@ -109,7 +109,8 @@ export default async function AdminPage({
               </div>
               <div>
                 <label className="label" htmlFor="new-price">Price in EGP</label>
-                <input id="new-price" name="priceEGP" type="number" min="1" step="1" required className="field" />
+                <input id="new-price" name="priceEGP" type="number" min="0" step="1" defaultValue={0} className="field" />
+                <p className="mt-1 text-xs text-muted">Leave it at 0 until the price is set. The shop shows &ldquo;Price at opening&rdquo; until then.</p>
               </div>
               <div>
                 <label className="label" htmlFor="new-image">Photo (upload)</label>
@@ -145,7 +146,7 @@ export default async function AdminPage({
                     {!product.active ? <span className="ml-2 text-xs text-muted">(hidden)</span> : null}
                     {product.featured ? <span className="ml-2 text-xs text-gold">featured</span> : null}
                   </span>
-                  <span className="text-muted">{product.category} · {formatEGP(product.priceEGP)}</span>
+                  <span className="text-muted">{product.category} · {priceLabel(product.priceEGP)}</span>
                 </summary>
 
                 <form action={saveProduct} className="mt-4 grid gap-4 md:grid-cols-2">
@@ -164,7 +165,7 @@ export default async function AdminPage({
                   </div>
                   <div>
                     <label className="label">Price in EGP</label>
-                    <input name="priceEGP" type="number" min="1" step="1" defaultValue={product.priceEGP} className="field" />
+                    <input name="priceEGP" type="number" min="0" step="1" defaultValue={product.priceEGP} className="field" />
                   </div>
                   <div>
                     <label className="label">Replace photo</label>

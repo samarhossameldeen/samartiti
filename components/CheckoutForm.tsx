@@ -82,8 +82,8 @@ export default function CheckoutForm({ error }: { error?: string }) {
         <div className="rounded-xl border border-ink-line bg-ink-soft p-4 text-sm text-muted">
           <p className="font-medium text-sand">Payment</p>
           <p className="mt-1">
-            Card payment is not switched on yet. Your order is recorded now and we will send you a payment
-            link by email within one working day. Nothing is charged today.
+            Card payment is not switched on yet. Your order is recorded now and we will email you a payment
+            link. Nothing is charged today.
           </p>
         </div>
 
@@ -101,7 +101,7 @@ export default function CheckoutForm({ error }: { error?: string }) {
               <div className="flex-1 text-sm">
                 <p className="text-sand">{line.name}</p>
                 <p className="text-muted">
-                  {line.quantity} × {formatMoney(line.priceEGP, currency, rates)}
+                  {line.quantity} × {line.priceEGP > 0 ? formatMoney(line.priceEGP, currency, rates) : 'Price at opening'}
                 </p>
               </div>
             </li>
@@ -109,7 +109,7 @@ export default function CheckoutForm({ error }: { error?: string }) {
         </ul>
         <div className="mt-4 flex items-center justify-between border-t border-ink-line pt-4 text-sm">
           <span className="text-muted">Subtotal</span>
-          <span className="text-gold">{formatMoney(subtotal, currency, rates)}</span>
+          <span className="text-gold">{subtotal > 0 ? formatMoney(subtotal, currency, rates) : 'Price at opening'}</span>
         </div>
         <p className="mt-2 text-xs text-muted">Shipping is quoted after the order, by destination.</p>
       </aside>

@@ -22,7 +22,7 @@ export default async function ContactPage({
       <h1 className="font-display text-sand">Contact us</h1>
       <p className="mt-2 max-w-xl text-sm text-muted">
         Ask about a piece, shipping to your country, or an order you already placed. We answer every
-        message, usually within one working day.
+        message.
       </p>
 
       <div className="mt-10 grid gap-8 md:grid-cols-2">

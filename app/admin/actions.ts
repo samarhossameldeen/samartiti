@@ -30,7 +30,7 @@ export async function saveProduct(formData: FormData) {
   const active = formData.get('active') === 'on';
   const imageUrlField = String(formData.get('imageUrl') ?? '').trim();
 
-  if (!name || !description || !Number.isFinite(priceEGP) || priceEGP <= 0) {
+  if (!name || !description || !Number.isFinite(priceEGP) || priceEGP < 0) {
     redirect('/admin?tab=products&error=fields');
   }
   const categoryRows = await listCategoryRows();

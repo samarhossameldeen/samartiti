@@ -9,7 +9,7 @@ export const DEFAULT_SETTINGS = {
   brandName: 'SAMARTITI',
   brandLine: 'Made in Egypt. Chosen one piece at a time.',
   footerEmail: '',
-  xHandle: '@samartitieg',
+  instagramHandle: '@samartitieg',
   shipsLine: 'Ships from Cairo',
   questionsLine: 'Questions welcome',
 };
@@ -25,7 +25,7 @@ export const SETTING_FIELDS: { key: SettingKey; label: string; hint?: string }[]
     label: 'Email address (optional)',
     hint: 'Leave this empty to keep the email hidden. Add your new address here once you have it.',
   },
-  { key: 'xHandle', label: 'X (Twitter) handle', hint: 'For example @samartitieg. Leave empty to hide it.' },
+  { key: 'instagramHandle', label: 'Instagram handle', hint: 'For example @samartitieg. Leave empty to hide it.' },
   { key: 'shipsLine', label: 'First short line on the home page', hint: 'Sits next to the shipping icon.' },
   { key: 'questionsLine', label: 'Second short line on the home page', hint: 'Sits next to the mail icon.' },
 ];
@@ -45,13 +45,8 @@ export async function getSettings(): Promise<SiteSettings> {
   return settings;
 }
 
-export function xUrl(handle: string): string {
-  const clean = handle.replace(/^https?:\/\/(www\.)?x\.com\//i, '').replace(/^@/, '').replace(/\/+$/, '');
-  return clean ? `https://x.com/${clean}` : '';
-}
-
-export function xLabel(handle: string): string {
-  const clean = handle.replace(/^https?:\/\/(www\.)?x\.com\//i, '').replace(/\/+$/, '');
+export function handleLabel(handle: string): string {
+  const clean = handle.trim().replace(/\/+$/, '');
   if (!clean) return '';
   return clean.startsWith('@') ? clean : `@${clean}`;
 }
