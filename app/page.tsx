@@ -38,15 +38,15 @@ export default async function HomePage() {
             </ul>
           </div>
 
-          <div className="card relative flex aspect-4/5 w-full flex-col items-center justify-center gap-6 p-8 text-center">
+          <div className="card relative flex w-full flex-col items-center justify-center gap-5 p-5 text-center">
             <Image
               src="/logo-hero.png"
               alt="SAMARTITI"
-              width={480}
-              height={480}
+              width={512}
+              height={512}
               priority
               unoptimized
-              className="h-72 w-72 sm:h-80 sm:w-80"
+              className="w-full max-w-[520px]"
             />
             <div>
               <p className="font-display text-2xl tracking-[0.28em] text-gold">SAMARTITI</p>
