@@ -19,7 +19,7 @@ export default async function ContactPage({
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
-      <h1 className="font-display text-3xl text-sand">Contact us</h1>
+      <h1 className="font-display text-sand">Contact us</h1>
       <p className="mt-2 max-w-xl text-sm text-muted">
         Ask about a piece, shipping to your country, or an order you already placed. We answer every
         message, usually within one working day.
@@ -57,7 +57,7 @@ export default async function ContactPage({
 
         <div className="space-y-4">
           <div className="card p-6">
-            <h2 className="font-display text-lg text-gold">Reach us directly</h2>
+            <h2 className="font-display text-gold">Reach us directly</h2>
             <ul className="mt-4 space-y-3 text-sm text-muted">
               {settings.footerEmail ? (
                 <li className="flex items-start gap-3">
@@ -82,7 +82,7 @@ export default async function ContactPage({
           </div>
 
           <div className="card p-6 text-sm text-muted">
-            <h2 className="font-display text-lg text-gold">Before you write</h2>
+            <h2 className="font-display text-gold">Before you write</h2>
             <p className="mt-3">
               For an existing order, include the order number (it starts with SM-) so we can find it fast.
             </p>

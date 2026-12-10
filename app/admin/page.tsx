@@ -57,7 +57,7 @@ export default async function AdminPage({
     <div className="mx-auto max-w-6xl px-4 py-10">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl text-sand">Store dashboard</h1>
+          <h1 className="font-display text-sand">Store dashboard</h1>
           <p className="mt-1 text-sm text-muted">Signed in as {admin.email}</p>
         </div>
         <Link href="/" className="btn-ghost px-4 py-2 text-sm">View site</Link>
@@ -90,7 +90,7 @@ export default async function AdminPage({
       {tab === 'products' ? (
         <section className="mt-8 space-y-8">
           <div className="card p-5">
-            <h2 className="font-display text-lg text-gold">Add a piece</h2>
+            <h2 className="font-display text-gold">Add a piece</h2>
             <p className="mt-2 text-xs text-muted">
               Prices are placeholders until you set them. Everything here is yours to edit at any time.
             </p>
@@ -136,7 +136,7 @@ export default async function AdminPage({
           </div>
 
           <div className="space-y-3">
-            <h2 className="font-display text-lg text-sand">{products.length} pieces</h2>
+            <h2 className="font-display text-sand">{products.length} pieces</h2>
             {products.map((product) => (
               <details key={product.id} className="card p-4">
                 <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-3 text-sm">
@@ -239,7 +239,7 @@ export default async function AdminPage({
       {tab === 'subscribers' ? (
         <section className="mt-8 space-y-3">
           <div className="card p-5">
-            <h2 className="font-display text-lg text-gold">Subscribers</h2>
+            <h2 className="font-display text-gold">Subscribers</h2>
             <p className="mt-2 text-xs text-muted">
               Everyone who pressed &quot;Join the list&quot; on the home page. {subscribers.length} so far. Email is not
               connected yet, so copy an address to write to someone yourself.
@@ -280,7 +280,7 @@ export default async function AdminPage({
       {tab === 'media' ? (
         <section className="mt-8 space-y-6">
           <div className="card p-5">
-            <h2 className="font-display text-lg text-gold">Upload a brand or product image</h2>
+            <h2 className="font-display text-gold">Upload a brand or product image</h2>
             <form action={uploadMedia} className="mt-4 flex flex-wrap items-end gap-3">
               <div>
                 <label className="label" htmlFor="media-file">Image file</label>
@@ -312,7 +312,7 @@ export default async function AdminPage({
       {tab === 'categories' ? (
         <section className="mt-8 space-y-4">
           <div className="card p-5">
-            <h2 className="font-display text-lg text-gold">Categories</h2>
+            <h2 className="font-display text-gold">Categories</h2>
             <p className="mt-2 text-xs text-muted">
               Rename a category and every piece inside it moves with the new name. Use the arrows to change the
               order they appear in the menu, the home page and the footer.
@@ -358,7 +358,7 @@ export default async function AdminPage({
       {tab === 'settings' ? (
         <section className="mt-8">
           <form action={saveSettings} className="card p-5">
-            <h2 className="font-display text-lg text-gold">Store settings</h2>
+            <h2 className="font-display text-gold">Store settings</h2>
             <p className="mt-2 text-xs text-muted">
               These lines appear across the whole site: the header, the home page and the footer. Change one,
               press save, and reload the site to see it.

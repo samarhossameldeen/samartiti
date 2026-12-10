@@ -29,7 +29,7 @@ export default async function CategoryPage({ params }: Props) {
       <Link href="/products" className="text-sm text-muted hover:text-gold">
         ← All pieces
       </Link>
-      <h1 className="mt-3 font-display text-3xl text-sand">{name}</h1>
+      <h1 className="mt-3 font-display text-sand">{name}</h1>
       <p className="mt-2 text-sm text-muted">{products.length === 0 ? 'No pieces in this category yet.' : `${products.length} ${products.length === 1 ? 'piece' : 'pieces'} available`}</p>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

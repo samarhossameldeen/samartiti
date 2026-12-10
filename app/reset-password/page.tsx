@@ -21,7 +21,7 @@ export default async function ResetPasswordPage({
   if (!token) {
     return (
       <div className="mx-auto max-w-md px-4 py-16">
-        <h1 className="font-display text-3xl text-sand">Choose a new password</h1>
+        <h1 className="font-display text-sand">Choose a new password</h1>
         <p className="mt-4 alert-error px-4 py-3 text-sm">
           This page needs a reset link.
         </p>
@@ -32,7 +32,7 @@ export default async function ResetPasswordPage({
 
   return (
     <div className="mx-auto max-w-md px-4 py-16">
-      <h1 className="font-display text-3xl text-sand">Choose a new password</h1>
+      <h1 className="font-display text-sand">Choose a new password</h1>
       {message ? (
         <p className="mt-4 alert-error px-4 py-3 text-sm">{message}</p>
       ) : null}

@@ -242,7 +242,7 @@ const categories: { name: string; slug: string; position: number }[] = [
 
 const settings: { key: string; value: string }[] = [
   { key: 'brandName', value: 'SAMARTITI' },
-  { key: 'brandLine', value: 'Egyptian pieces, made in Egypt. Shipped from Cairo.' },
+  { key: 'brandLine', value: 'Made in Egypt. Chosen one piece at a time.' },
   { key: 'footerEmail', value: process.env.SITE_EMAIL ?? '' },
   { key: 'xHandle', value: '@samartitieg' },
   { key: 'shipsLine', value: 'Ships from Cairo' },

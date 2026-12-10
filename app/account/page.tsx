@@ -19,14 +19,14 @@ export default async function AccountPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="font-display text-3xl text-sand">My account</h1>
+      <h1 className="font-display text-sand">My account</h1>
       <p className="mt-2 text-sm text-muted">
         {user.name ?? 'Signed in'} · {user.email}
       </p>
 
       {user.role === 'ADMIN' ? <Link href="/admin" className="btn-gold mt-5">Open store dashboard</Link> : null}
 
-      <h2 className="mt-10 font-display text-xl text-sand">Your orders</h2>
+      <h2 className="mt-10 font-display text-sand">Your orders</h2>
       {orders.length === 0 ? (
         <p className="mt-3 text-sm text-muted">
           No orders yet. <Link href="/products" className="text-gold">Browse the collection</Link>

@@ -1,14 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  /* Oxblood, two steps darker: the ground is almost black, gold is the only light,
-     and every rule is a darker tone so no edge reads as lighter than the page. */
+  /* Oxblood, two steps darker. Buttons take Farida's yellow gradient. */
   --color-ink: #0a0102;
   --color-ink-soft: #130304;
   --color-ink-line: #1c0506;
   --color-gold: #c98f4b;
-  --color-yellow: #dcbb5c;
-  --color-yellow-soft: #ecd07a;
   --color-gold-soft: #e1ab61;
   --color-gold-deep: #a9752f;
   --color-maroon: #240607;
@@ -16,19 +13,29 @@
   --color-sand: #f0e7d8;
   --color-muted: #a29283;
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-garamond), var(--font-sans), serif;
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: Georgia, 'Times New Roman', Times, serif;
 }
 
 :root {
   color-scheme: dark;
 }
 
+html {
+  font-size: 16px;
+}
+
 html,
 body {
   background-color: var(--color-ink);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   color: var(--color-sand);
+}
+
+body {
+  font-size: 14.5px;
+  line-height: 1.65;
 }
 
 body {
@@ -45,8 +52,48 @@ h1,
 h2,
 h3,
 .font-display {
-  font-family: var(--font-garamond), var(--font-sans), serif;
-  letter-spacing: 0.01em;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(2.375rem, 5.4vw, 3.75rem);
+  line-height: 1.04;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.6vw, 2.375rem);
+  line-height: 1.12;
+}
+
+h3 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.lede {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.label-sm {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lockup {
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  font-weight: 600;
+  text-transform: uppercase;
 }
 
 .pattern-grid {
@@ -73,16 +120,18 @@ h3,
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: var(--color-yellow);
-  color: #1a1206;
-  font-weight: 600;
-  border-radius: 999px;
-  padding: 0.75rem 1.5rem;
-  transition: background-color 150ms ease;
+  background: linear-gradient(180deg, #e3c46a, #c9a227);
+  color: #241206;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 40px;
+  padding: 15px 30px;
+  transition: filter 150ms ease;
 }
 
 .btn-gold:hover {
-  background-color: var(--color-yellow-soft);
+  filter: brightness(1.06);
 }
 
 .btn-maroon {
@@ -108,16 +157,28 @@ h3,
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 999px;
-  padding: 0.7rem 1.4rem;
-  border: 1px solid rgba(201, 143, 75, 0.38);
-  color: var(--color-sand);
+  border-radius: 40px;
+  padding: 15px 30px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  background: none;
+  border: 1px solid rgba(240, 231, 216, 0.35);
+  color: #f0e7d8;
   transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .btn-ghost:hover {
-  border-color: var(--color-gold);
-  background-color: rgba(201, 143, 75, 0.08);
+  border-color: rgba(240, 231, 216, 0.6);
+  background-color: rgba(240, 231, 216, 0.06);
+}
+
+.field-pill {
+  border-radius: 40px;
+  background-color: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(240, 231, 216, 0.22);
+  padding: 15px 18px;
+  font-size: 14px;
 }
 
 .alert-ok {

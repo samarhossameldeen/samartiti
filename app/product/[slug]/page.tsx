@@ -36,20 +36,20 @@ export default async function ProductPage({ params }: Props) {
       </Link>
 
       <div className="mt-6 grid gap-10 md:grid-cols-2">
-        <div className="relative aspect-square overflow-hidden rounded-2xl border border-ink-line">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-ink-line">
           <ProductPhoto
             src={product.imageUrl}
             alt={product.name}
             fill
             priority
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-contain"
+            className="object-cover"
           />
         </div>
 
-        <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-gold">{product.category}</p>
-          <h1 className="mt-3 font-display text-3xl text-sand">{product.name}</h1>
+        <div className="md:self-center">
+          <p className="eyebrow text-gold">{product.category}</p>
+          <h1 className="mt-3 font-display text-sand">{product.name}</h1>
           <p className="mt-4 text-2xl text-gold"><Price egp={product.priceEGP} /></p>
           <p className="mt-5 leading-relaxed text-muted">{product.description || copy.product.taglineFallback}</p>
 
@@ -80,20 +80,22 @@ export default async function ProductPage({ params }: Props) {
 
       {related.length > 0 ? (
         <section className="mt-14">
-          <h2 className="mb-5 font-display text-xl text-sand">More from {product.category}</h2>
+          <h2 className="mb-5 font-display text-sand">More from {product.category}</h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
-              <Link key={item.id} href={`/product/${item.slug}`} className="card flex gap-4 p-3 hover:border-gold/60">
-                <ProductPhoto
-                  src={item.imageUrl}
-                  alt={item.name}
-                  width={80}
-                  height={80}
-                  className="h-20 w-20 rounded-lg object-contain"
-                />
-                <div>
-                  <p className="text-sm text-sand">{item.name}</p>
-                  <p className="text-sm text-gold">{formatEGP(item.priceEGP)}</p>
+              <Link key={item.id} href={`/product/${item.slug}`} className="card flex items-center gap-4 p-3 hover:border-gold/60">
+                <div className="relative h-[100px] w-20 shrink-0 overflow-hidden rounded-lg border border-ink-line">
+                  <ProductPhoto
+                    src={item.imageUrl}
+                    alt={item.name}
+                    fill
+                    sizes="80px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-sm text-sand">{item.name}</p>
+                  <p className="mt-1 text-sm text-gold">{formatEGP(item.priceEGP)}</p>
                 </div>
               </Link>
             ))}

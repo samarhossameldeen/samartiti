@@ -1,26 +1,27 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { listCategoryRows } from '@/lib/categories';
+import { listCategories } from '@/lib/products';
 import { getSettings, xLabel, xUrl } from '@/lib/settings';
 
 export default async function SiteFooter() {
-  const [settings, categories] = await Promise.all([getSettings(), listCategoryRows()]);
+  const [settings, allCategories] = await Promise.all([getSettings(), listCategories()]);
+  const categories = allCategories.filter((category) => category.count > 0);
   const handle = xLabel(settings.xHandle);
   const handleUrl = xUrl(settings.xHandle);
 
   return (
     <footer className="mt-16 border-t border-ink-line bg-ink-soft">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-3">
             <Image src="/logo-mark-96.png" alt={settings.brandName} width={40} height={40} unoptimized className="h-10 w-10 rounded-[0.5rem]" />
-            <span className="font-display tracking-[0.22em] text-gold">{settings.brandName}</span>
+            <span className="lockup text-gold">{settings.brandName}</span>
           </div>
           <p className="mt-3 text-sm text-muted">{settings.brandLine}</p>
         </div>
 
         <div>
-          <h3 className="mb-3 text-sm uppercase tracking-widest text-gold">Shop</h3>
+          <h3 className="label-sm mb-3 text-gold">Shop</h3>
           <ul className="space-y-2 text-sm text-muted">
             <li>
               <Link href="/products" className="hover:text-sand">Collection</Link>
@@ -36,7 +37,7 @@ export default async function SiteFooter() {
         </div>
 
         <div>
-          <h3 className="mb-3 text-sm uppercase tracking-widest text-gold">House</h3>
+          <h3 className="label-sm mb-3 text-gold">House</h3>
           <ul className="space-y-2 text-sm text-muted">
             <li>
               <Link href="/our-story" className="hover:text-sand">Our story</Link>
@@ -60,7 +61,7 @@ export default async function SiteFooter() {
         </div>
 
         <div>
-          <h3 className="mb-3 text-sm uppercase tracking-widest text-gold">Reach us</h3>
+          <h3 className="label-sm mb-3 text-gold">Reach us</h3>
           <ul className="space-y-2 text-sm text-muted">
             {settings.footerEmail ? (
               <li>
@@ -82,9 +83,7 @@ export default async function SiteFooter() {
 
       <div className="border-t border-ink-line px-4 py-5 text-center text-xs text-muted">
         <p>© {new Date().getFullYear()} {settings.brandName}</p>
-        <p className="mt-2 flex items-center justify-center gap-2">
-          <Link href="/privacy" className="hover:text-sand">Privacy</Link>
-          <span aria-hidden>·</span>
+        <p className="mt-2">
           <Link href="/terms" className="hover:text-sand">Terms</Link>
         </p>
       </div>

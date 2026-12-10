@@ -93,7 +93,7 @@ export default function CheckoutForm({ error }: { error?: string }) {
       </div>
 
       <aside className="card h-fit p-5">
-        <h2 className="font-display text-lg text-gold">Your bag</h2>
+        <h2 className="font-display text-gold">Your bag</h2>
         <ul className="mt-4 space-y-3">
           {lines.map((line) => (
             <li key={line.id} className="flex gap-3">

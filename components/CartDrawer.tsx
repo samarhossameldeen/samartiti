@@ -18,7 +18,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
       <button type="button" aria-label="Close cart" className="flex-1 bg-black/60" onClick={onClose} />
       <aside className="flex h-full w-full max-w-md flex-col border-l border-ink-line bg-ink-soft">
         <div className="flex items-center justify-between border-b border-ink-line px-5 py-4">
-          <h2 className="font-display text-lg text-gold">Your bag ({count})</h2>
+          <h2 className="font-display text-gold">Your bag ({count})</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="text-muted hover:text-sand">
             <X className="h-5 w-5" />
           </button>

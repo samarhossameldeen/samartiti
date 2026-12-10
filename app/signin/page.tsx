@@ -13,7 +13,7 @@ export default async function SignInPage({
 
   return (
     <div className="mx-auto max-w-md px-4 py-16">
-      <h1 className="font-display text-3xl text-sand">Sign in</h1>
+      <h1 className="font-display text-sand">Sign in</h1>
       <p className="mt-2 text-sm text-muted">Welcome back.</p>
       {created ? (
         <p className="mt-4 alert-ok px-4 py-3 text-sm">

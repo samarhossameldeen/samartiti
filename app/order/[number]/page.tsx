@@ -16,13 +16,13 @@ export default async function OrderPage({ params }: { params: Promise<{ number: 
     <div className="mx-auto max-w-3xl px-4 py-14">
       <ClearCartOnMount />
       <p className="text-xs uppercase tracking-[0.3em] text-gold">Order received</p>
-      <h1 className="mt-3 font-display text-3xl text-sand">Thank you, {order.customerName.split(' ')[0]}</h1>
+      <h1 className="mt-3 font-display text-sand">Thank you, {order.customerName.split(' ')[0]}</h1>
       <p className="mt-2 text-sm text-muted">
         Order <span className="text-gold">{order.number}</span> was placed on {formatDate(order.createdAt)}.
       </p>
 
       <div className="card mt-8 p-6">
-        <h2 className="font-display text-lg text-gold">What happens next</h2>
+        <h2 className="font-display text-gold">What happens next</h2>
         <p className="mt-2 text-sm text-muted">
           Online card payment is not connected yet, so nothing has been charged. We will email a secure
           payment link to {order.customerEmail} within one working day, then ship to:

@@ -7,7 +7,7 @@ import { prisma } from './db';
  */
 export const DEFAULT_SETTINGS = {
   brandName: 'SAMARTITI',
-  brandLine: 'Egyptian pieces, made in Egypt. Shipped from Cairo.',
+  brandLine: 'Made in Egypt. Chosen one piece at a time.',
   footerEmail: '',
   xHandle: '@samartitieg',
   shipsLine: 'Ships from Cairo',

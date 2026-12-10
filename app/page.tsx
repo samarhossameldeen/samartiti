@@ -12,7 +12,7 @@ export default async function HomePage({
 }) {
   const [featured, categories, settings, params] = await Promise.all([
     featuredProducts(4),
-    listCategories(),
+    listCategories().then((rows) => rows.filter((row) => row.count > 0)),
     getSettings(),
     searchParams,
   ]);
@@ -22,24 +22,19 @@ export default async function HomePage({
 
   return (
     <div>
-      <div className="border-b border-ink-line bg-ink-soft/80 py-2 text-center text-[10px] uppercase tracking-[0.3em] text-gold">
-        Opening soon · Cairo
-      </div>
-
       <section className="pattern-glow relative overflow-hidden border-b border-ink-line">
         <div className="pattern-grid absolute inset-0 opacity-60" aria-hidden />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-20">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.32em] text-gold">Made in Egypt · Opening soon</p>
-            <h1 className="mt-5 font-display text-4xl leading-[1.05] text-sand md:text-6xl">
+            <p className="eyebrow text-gold">Made in Egypt · Opening soon</p>
+            <h1 className="mt-5 font-display leading-[1.05] text-sand ">
               Ancient Egypt, closer than <span className="text-gold">you think.</span>
             </h1>
-            <p className="mt-5 max-w-md text-base text-muted">
+            <p className="lede mt-5 max-w-md text-muted">
               A house of Egyptian pieces, being made slowly in Cairo.
             </p>
 
-            <p className="mt-8 text-[11px] uppercase tracking-[0.28em] text-gold">Opening soon</p>
-            <p className="mt-3 max-w-md text-base text-muted">
+            <p className="lede mt-3 max-w-md text-muted">
               The doors open soon — and the first to know will be the ones on the list.
             </p>
 
@@ -74,7 +69,7 @@ export default async function HomePage({
               unoptimized
               className="h-auto w-full rounded-2xl"
             />
-            <p className="mt-4 text-center text-[10px] uppercase tracking-[0.28em] text-muted">
+            <p className="label-sm mt-4 text-center text-muted">
               The house of {settings.brandName} · Opening soon
             </p>
           </div>
@@ -82,25 +77,25 @@ export default async function HomePage({
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <p className="text-[11px] uppercase tracking-[0.3em] text-gold">What we can tell you</p>
-        <h2 className="mt-4 font-display text-3xl text-sand">Not everything, not yet.</h2>
+        <p className="eyebrow text-gold">What we can tell you</p>
+        <h2 className="mt-4 font-display text-sand">Not everything, not yet.</h2>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           <div>
-            <h3 className="font-display text-xl text-gold">By hand.</h3>
+            <h3 className="font-display text-gold">By hand.</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               Every piece passes through someone&apos;s hands before it reaches yours. You can feel the difference.
               That is the whole reason we exist.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-xl text-gold">In Egypt.</h3>
+            <h3 className="font-display text-gold">In Egypt.</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               Made where this work has always been made, by people whose families have done it for longer than any
               of us have been alive.
             </p>
           </div>
           <div>
-            <h3 className="font-display text-xl text-gold">In small numbers.</h3>
+            <h3 className="font-display text-gold">In small numbers.</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               Ten pieces we believe in, over a thousand we do not. When something is gone, it is gone.
             </p>
@@ -111,7 +106,7 @@ export default async function HomePage({
       <section className="border-y border-ink-line bg-ink-soft/60">
         <div className="mx-auto max-w-6xl px-4 py-14">
           <div className="mb-6 flex items-end justify-between">
-            <p className="text-[11px] uppercase tracking-[0.3em] text-gold">First pieces</p>
+            <p className="eyebrow text-gold">First pieces</p>
             <Link href="/products" className="text-sm text-gold hover:text-gold-soft">
               All pieces
             </Link>
@@ -119,20 +114,21 @@ export default async function HomePage({
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((product) => (
               <Link key={product.id} href={`/product/${product.slug}`} className="card group overflow-hidden">
-                <div className="relative aspect-square overflow-hidden bg-ink">
+                <div className="relative aspect-[4/5] overflow-hidden bg-ink">
                   <Image
                     src={product.imageUrl}
                     alt={product.name}
                     fill
                     sizes="(max-width: 768px) 50vw, 25vw"
                     unoptimized={product.imageUrl.startsWith('/uploads/')}
-                    className="object-contain"
+                    className="object-cover"
                   />
                 </div>
                 <div className="p-4">
-                  <p className="text-[10px] uppercase tracking-widest text-muted">{product.category}</p>
+                  <p className="label-sm text-muted">{product.category}</p>
                   <p className="mt-1 font-display text-lg text-sand group-hover:text-gold">{product.name}</p>
-                  <p className="mt-1 text-sm text-gold">Price at opening</p>
+                  <p className="mt-1 text-sm text-muted">{product.description}</p>
+                  <p className="mt-2 text-sm text-gold">Price at opening</p>
                 </div>
               </Link>
             ))}
@@ -141,28 +137,21 @@ export default async function HomePage({
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="font-display text-3xl text-sand">The first collection</h2>
+        <h2 className="font-display text-sand">The first collection</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {['Something gold', 'Something carved', 'Something to wear close'].map((line) => (
             <div key={line} className="card px-6 py-10">
               <span className="block h-1.5 w-1.5 rounded-full bg-gold" />
               <p className="mt-4 font-display text-xl text-sand">{line}</p>
-              <p className="mt-2 text-[10px] uppercase tracking-[0.28em] text-muted">Coming soon</p>
+              <p className="label-sm mt-2 text-muted">Coming soon</p>
             </div>
-          ))}
-        </div>
-        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[11px] uppercase tracking-[0.22em] text-muted">
-          {categories.map((category) => (
-            <Link key={category.slug} href={`/products/${category.slug}`} className="hover:text-gold">
-              {category.name}
-            </Link>
           ))}
         </div>
       </section>
 
       <section className="border-y border-ink-line bg-ink-soft/60">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <p className="mb-6 text-[11px] uppercase tracking-[0.3em] text-gold">Browse by category</p>
+          <p className="eyebrow mb-6 text-gold">Browse by category</p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {categories.map((category) => (
               <Link
@@ -172,9 +161,7 @@ export default async function HomePage({
               >
                 <p className="font-display text-lg text-sand">{category.name}</p>
                 <p className="mt-1 text-sm text-muted">
-                  {category.count === 0
-                    ? 'Opening soon'
-                    : `${category.count} ${category.count === 1 ? 'piece' : 'pieces'}`}
+                  {`${category.count} ${category.count === 1 ? 'piece' : 'pieces'}`}
                 </p>
               </Link>
             ))}
@@ -185,11 +172,11 @@ export default async function HomePage({
       <section className="mx-auto max-w-6xl px-4 py-14">
         <div className="card grid gap-6 p-8 md:grid-cols-2">
           <div>
-            <h3 className="font-display text-lg text-gold">{settings.shipsLine}</h3>
+            <h3 className="font-display text-gold">{settings.shipsLine}</h3>
             <p className="mt-2 text-sm text-muted">Every order is packed and sent from Egypt.</p>
           </div>
           <div>
-            <h3 className="font-display text-lg text-gold">{settings.questionsLine}</h3>
+            <h3 className="font-display text-gold">{settings.questionsLine}</h3>
             <p className="mt-2 text-sm text-muted">Ask about a piece before you buy.</p>
           </div>
         </div>
@@ -198,7 +185,7 @@ export default async function HomePage({
       <section id="join" className="border-y border-ink-line bg-maroon/60">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 md:grid-cols-2">
           <div>
-            <h2 className="font-display text-3xl text-sand">Be first through the door.</h2>
+            <h2 className="text-[34px] leading-[1.1] text-sand">Be first through the door.</h2>
             <p className="mt-3 text-sm text-muted">
               One letter when we open, and one when there is news worth your time. Nothing else.
             </p>
@@ -211,7 +198,7 @@ export default async function HomePage({
                 required
                 placeholder="Your email address"
                 aria-label="Your email address"
-                className="field flex-1"
+                className="field-pill flex-1"
               />
               <button type="submit" className="btn-gold whitespace-nowrap">Join the list</button>
             </form>

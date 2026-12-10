@@ -25,8 +25,8 @@ export default function SiteHeader({ user, brandName, categories }: Props) {
       <header className="sticky top-0 z-40 border-b border-ink-line bg-ink/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/logo-mark-96.png" alt={brandName} width={44} height={44} priority unoptimized className="h-11 w-11 rounded-[0.55rem]" />
-            <span className="hidden font-display text-lg tracking-[0.22em] text-gold sm:inline">{brandName}</span>
+            <Image src="/logo-mark-96.png" alt="" width={44} height={44} priority unoptimized className="hidden h-11 w-11 rounded-[0.55rem] sm:block" />
+            <span className="lockup text-gold">{brandName}</span>
           </Link>
 
           <div className="flex items-center gap-2">
@@ -82,19 +82,19 @@ export default function SiteHeader({ user, brandName, categories }: Props) {
 
         <nav className="hidden border-t border-ink-line lg:block">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-1 px-4 py-2">
-            <Link href="/products" className="text-[11px] uppercase tracking-[0.18em] text-sand/70 hover:text-gold">
+            <Link href="/products" className="label-sm text-sand/70 hover:text-gold">
               All pieces
             </Link>
             {categories.map((category) => (
               <Link
                 key={category.slug}
                 href={`/products/${category.slug}`}
-                className="text-[11px] uppercase tracking-[0.18em] text-sand/70 hover:text-gold"
+                className="label-sm text-sand/70 hover:text-gold"
               >
                 {category.name}
               </Link>
             ))}
-            <Link href="/contact" className="text-[11px] uppercase tracking-[0.18em] text-sand/70 hover:text-gold">
+            <Link href="/contact" className="label-sm text-sand/70 hover:text-gold">
               Contact
             </Link>
           </div>

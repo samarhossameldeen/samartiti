@@ -13,12 +13,12 @@ export default async function ProductsPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="font-display text-3xl text-sand">All pieces</h1>
+      <h1 className="font-display text-sand">All pieces</h1>
       <p className="mt-2 text-sm text-muted">{products.length} pieces available</p>
 
       <div className="mt-6 flex flex-wrap gap-2">
         <span className="rounded-full border border-gold bg-gold/10 px-4 py-2 text-sm text-gold">All</span>
-        {categories.map((category) => (
+        {categories.filter((category) => category.count > 0).map((category) => (
           <Link
             key={category.slug}
             href={`/products/${category.slug}`}
