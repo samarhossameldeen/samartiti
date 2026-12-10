@@ -3,7 +3,7 @@
 import { ShoppingCart, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useCart } from '@/app/lib/cartContext';
-import { getFeaturedProducts } from '@/app/lib/products';
+import { getFeaturedProducts, Product } from '@/app/lib/products';
 import CartSidebar from '@/app/components/CartSidebar';
 import HeaderBanner from '@/app/components/HeaderBanner';
 import EgyptianLogo from '@/app/components/EgyptianLogo';
@@ -55,7 +55,7 @@ function ArtifactDisplay({ emoji, name, size = 'normal' }: { emoji: string; name
 }
 
 // Component for product card with museum display look - Enhanced
-function ProductCard({ product, index }: { product: any; index: number }) {
+function ProductCard({ product, index }: { product: Product; index: number }) {
   const { addItem } = useCart();
   const isExternalImage = product.image.startsWith('http');
   
@@ -169,7 +169,7 @@ function ModernNav() {
           <div className="flex items-center justify-between">
             {/* Logo - Custom Egyptian Logo */}
             <Link href="/" className="flex items-center gap-3 group">
-              <EgyptianLogo size={45} />
+              <EgyptianLogo size={50} />
               <span className="text-xl font-bold text-yellow-400 tracking-wider uppercase" style={{ fontFamily: 'var(--font-cinzel)' }}>SAMARTETY</span>
             </Link>
 

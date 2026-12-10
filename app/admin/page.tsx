@@ -4,18 +4,18 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Upload, Search } from 'lucide-react';
 import { products, type Product } from '@/app/lib/products';
-import { sectionBackgrounds, type sectionBackgroundsType } from '@/app/lib/sections';
+import { sectionBackgrounds, type SectionBackgrounds } from '@/app/lib/sections';
 import EgyptianLogo from '@/app/components/EgyptianLogo';
 
 export default function AdminPanel() {
   const [isMounted, setIsMounted] = useState(false);
   const [activeTab, setActiveTab] = useState<'products' | 'sections'>('products');
   const [editableItems, setEditableItems] = useState<Product[]>([]);
-  const [sectionData, setSectionData] = useState<sectionBackgroundsType | null>(null);
+  const [sectionData, setSectionData] = useState<SectionBackgrounds | null>(null);
   const [password, setPassword] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
-  const [editingSection, setEditingSection] = useState<keyof sectionBackgroundsType | null>(null);
+  const [editingSection, setEditingSection] = useState<keyof SectionBackgrounds | null>(null);
   const [productForm, setProductForm] = useState<{ name: string; description: string; price: number; imageUrl: string; category: '' | 'Antiques' | 'Souvenirs' | 'Pardis' | 'Clothes' | 'Metals' }>({ name: '', description: '', price: 0, imageUrl: '', category: '' });
   const [sectionForm, setSectionForm] = useState({ image: '', title: '', subtitle: '' });
   const [searchQuery, setSearchQuery] = useState('');
@@ -84,7 +84,7 @@ export default function AdminPanel() {
     alert('Product updated successfully!');
   };
 
-  const handleEditSection = (section: keyof sectionBackgroundsType) => {
+  const handleEditSection = (section: keyof SectionBackgrounds) => {
     if (!sectionData) return;
     setEditingSection(section);
     setSectionForm({
@@ -94,7 +94,7 @@ export default function AdminPanel() {
     });
   };
 
-  const handleSaveSection = (section: keyof sectionBackgroundsType) => {
+  const handleSaveSection = (section: keyof SectionBackgrounds) => {
     if (!sectionData) return;
     setSectionData({
       ...sectionData,
@@ -427,7 +427,7 @@ export default function AdminPanel() {
                         />
                         <div className="flex gap-2">
                           <button
-                            onClick={() => handleSaveSection(key as keyof sectionBackgroundsType)}
+                            onClick={() => handleSaveSection(key as keyof SectionBackgrounds)}
                             className="flex-1 bg-green-500 text-white py-2 rounded-lg font-semibold hover:bg-green-600 transition-all duration-300 hover:scale-105"
                           >
                             Save
@@ -449,7 +449,7 @@ export default function AdminPanel() {
                           {section.title}
                         </p>
                         <button
-                          onClick={() => handleEditSection(key as keyof sectionBackgroundsType)}
+                          onClick={() => handleEditSection(key as keyof SectionBackgrounds)}
                           className="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 text-slate-900 py-2 rounded-lg font-semibold hover:from-yellow-300 hover:to-yellow-400 transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2"
                         >
                           <Upload size={18} /> Edit Background

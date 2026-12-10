@@ -1,7 +1,9 @@
 'use client';
 
-import { useState } from 'react';
-import Link from 'next/link';
+import { useState } from "react";
+import Link from "next/link";
+import { ModernNav, Newsletter, Footer } from "../components/NavAndFooter";
+import EgyptianLogo from "../components/EgyptianLogo";
 
 export default function SignIn() {
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -18,58 +20,71 @@ export default function SignIn() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black py-12">
-      <div className="max-w-md mx-auto bg-gray-50 dark:bg-gray-900 p-8 rounded-lg shadow-lg">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">Sign In</h1>
-        
-        {message && (
-          <div className="mb-4 p-4 bg-green-100 text-green-800 rounded-lg">
-            {message}
+    <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-900">
+      <ModernNav />
+      <main className="pt-24 pb-20">
+        <div className="max-w-md mx-auto px-4">
+          <div className="text-center mb-12">
+            <EgyptianLogo size={80} />
+            <h1 className="text-4xl font-bold text-white mb-4 mt-4">Sign In</h1>
+            <p className="text-slate-400 text-lg">Welcome back to Samartety</p>
           </div>
-        )}
+          
+          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/10 shadow-2xl">
+            {message && (
+              <div className="mb-6 p-4 bg-green-500/20 text-green-300 rounded-xl border border-green-500/30">
+                {message}
+              </div>
+            )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-gray-700 dark:text-gray-300 font-medium mb-2">Email</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-800 dark:text-white"
-              placeholder="your@email.com"
-            />
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div>
+                <label className="block text-slate-300 font-medium mb-3">Email</label>
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:border-yellow-400 focus:outline-none transition-all shadow-lg"
+                  placeholder="your@email.com"
+                />
+              </div>
+
+              <div>
+                <label className="block text-slate-300 font-medium mb-3">Password</label>
+                <input
+                  type="password"
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  required
+                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:border-yellow-400 focus:outline-none transition-all shadow-lg"
+                  placeholder="••••••••"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 text-slate-900 py-4 rounded-xl font-bold text-lg hover:from-yellow-300 hover:to-yellow-400 transition-all shadow-lg hover:shadow-yellow-500/40 hover:-translate-y-1"
+              >
+                Sign In
+              </button>
+            </form>
+
+            <p className="mt-6 text-center text-slate-400">
+              Don&apos;t have an account?{' '}
+              <Link href="/signup" className="text-yellow-400 hover:text-yellow-300 font-semibold">
+                Sign Up
+              </Link>
+            </p>
           </div>
+        </div>
+      </main>
 
-          <div>
-            <label className="block text-gray-700 dark:text-gray-300 font-medium mb-2">Password</label>
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-800 dark:text-white"
-              placeholder="••••••••"
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="w-full bg-blue-600 text-white py-2 rounded-lg font-bold hover:bg-blue-700 transition-colors"
-          >
-            Sign In
-          </button>
-        </form>
-
-        <p className="mt-4 text-center text-gray-600 dark:text-gray-400">
-          Don't have an account?{' '}
-          <Link href="/signup" className="text-blue-600 hover:underline">
-            Sign Up
-          </Link>
-        </p>
-      </div>
+      <Newsletter />
+      <Footer />
     </div>
   );
 }
+

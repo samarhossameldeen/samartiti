@@ -1,6 +1,6 @@
 'use client';
 
-import { ShoppingCart, Menu, X, ArrowLeft, Loader2 } from 'lucide-react';
+import { ShoppingCart, Menu, X, ArrowLeft } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useCart } from '@/app/lib/cartContext';
 import { getProductsByCategory, Product } from '@/app/lib/products';
@@ -31,7 +31,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
       const decodedCategory = decodeURIComponent(resolvedParams.category);
       setCategoryName(decodedCategory);
       setFormattedCategory(decodedCategory.charAt(0).toUpperCase() + decodedCategory.slice(1));
-      setProducts(getProductsByCategory(decodedCategory as any));
+      setProducts(getProductsByCategory(decodedCategory));
       setLoading(false);
     };
     
