@@ -17,6 +17,7 @@ export default async function SiteFooter() {
             <span className="lockup text-gold">{settings.brandName}</span>
           </div>
           <p className="mt-3 text-sm text-muted">{settings.brandLine}</p>
+          <p className="mt-1 text-xs text-muted">Cairo, Egypt</p>
         </div>
 
         <div>
@@ -69,13 +70,29 @@ export default async function SiteFooter() {
             ) : null}
             {handle ? (
               <li>
-                <span>Instagram {handle}</span>
+                <a
+                  href="https://www.instagram.com/samartitieg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-sand"
+                >
+                  Instagram {handle}
+                </a>
               </li>
             ) : null}
             <li>
+              <a
+                href="https://www.facebook.com/samartitieg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-sand"
+              >
+                Facebook @samartitieg
+              </a>
+            </li>
+            <li>
               <Link href="/contact" className="hover:text-sand">Contact form</Link>
             </li>
-            <li>Cairo, Egypt</li>
           </ul>
         </div>
       </div>
